@@ -3,405 +3,773 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Georgios Sakellariou - AI & Cloud Solutions Architect</title>
-    <meta name="description" content="AI & Cloud Solutions Architect specializing in enterprise AI systems, GenAI applications, and scalable cloud infrastructure.">
+    <title>Georgios Sakellariou · AI Solutions Engineer & MCP Lead</title>
+    <meta name="description" content="Georgios Sakellariou is an AI Solutions Engineer and MCP Lead building MCP servers, multi-agent systems and production LLM platforms for banking, wealth management and the public sector.">
+    <meta name="author" content="Georgios Sakellariou">
+    <meta name="theme-color" content="#FFFAF3">
+    <link rel="canonical" href="https://gsakellariou.dev/">
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gsakellariou.dev/">
+    <meta property="og:title" content="Georgios Sakellariou · AI Solutions Engineer & MCP Lead">
+    <meta property="og:description" content="MCP servers, multi-agent systems and production LLM platforms for regulated industries.">
+    <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <script>document.documentElement.classList.add('js');</script>
 
-    <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Georgios Sakellariou",
+        "url": "https://gsakellariou.dev/",
+        "jobTitle": "AI Solutions Engineer & MCP Lead",
+        "worksFor": { "@type": "Organization", "name": "Profile Software" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Aristotle University of Thessaloniki" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Volos", "addressCountry": "GR" },
+        "knowsAbout": ["Model Context Protocol", "Agentic AI", "Large Language Models", "Multi-agent systems", "LLM evaluation", "Retrieval-augmented generation", "MLOps", "Azure", "AWS", "Kubernetes"],
+        "sameAs": ["https://www.linkedin.com/in/george-sakellariou-23m11n13", "https://github.com/George-Sakellariou"]
+    }
+    </script>
 </head>
 <body>
-    <div class="cursor-glow"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-content">
-            <a href="#home" class="nav-logo">George Sakellariou</a>
-            <div class="nav-links">
+    <header class="nav" id="top">
+        <div class="nav-bar">
+            <a href="#top" class="brand" aria-label="Georgios Sakellariou, back to top">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span class="brand-name">Georgios Sakellariou</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="#expertise">Expertise</a>
+                <a href="#experience">Experience</a>
                 <a href="#work">Architectures</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-            </div>
+                <a href="#lab">Lab</a>
+                <a href="#principles">Principles</a>
+            </nav>
+            <a href="#contact" class="btn btn-ink btn-sm nav-cta">Let's talk</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
         </div>
-    </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+            <a href="#expertise">Expertise</a>
+            <a href="#experience">Experience</a>
+            <a href="#work">Architectures</a>
+            <a href="#lab">Lab</a>
+            <a href="#principles">Principles</a>
+            <a href="#education">Education</a>
+            <a href="#contact" class="btn btn-ink">Let's talk</a>
+        </nav>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-content">
-            <div class="status-badge">
-                <span class="status-dot"></span>
-                <span>Available for Projects</span>
-            </div>
-
-            <h1 class="hero-title">
-                <span class="line">AI & Cloud Solutions</span>
-                <span class="line gradient-text">Architect</span>
-            </h1>
-
-            <p class="hero-description">
-                Architecting enterprise AI and cloud solutions that bridge cutting-edge technology with 
-                real-world business impact. Specializing in GenAI platforms, intelligent data systems, 
-                and production ML infrastructure that deliver scalability, reliability, and operational 
-                excellence at enterprise scale. From concept to deployment, I design systems that evolve 
-                with your organization's needs while maintaining performance and security standards.
-            </p>
-
-            <div class="hero-stats">
-                <div class="stat-card">
-                    <div class="stat-value">4</div>
-                    <div class="stat-label">Production Architectures</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">Enterprise</div>
-                    <div class="stat-label">Scale Systems</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">AI-First</div>
-                    <div class="stat-label">Design Approach</div>
-                </div>
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg" aria-hidden="true">
+                <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+                <span class="grid-overlay"></span>
             </div>
 
-            <div class="hero-cta">
-                <a href="#work" class="btn btn-primary">View Architectures</a>
-                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- Architectures Section -->
-    <section class="architectures" id="work">
-        <div class="section-header">
-            <h2 class="section-title">Production <span class="gradient-text">Architectures</span></h2>
-            <p class="section-subtitle">Enterprise-ready designs for real-world AI systems</p>
-        </div>
-
-        <div class="architecture-grid">
-            <!-- Architecture 1 -->
-            <a href="architecture-rag.html" class="arch-card" style="text-decoration: none; color: inherit;">
-                <div class="arch-number">01</div>
-                <div class="arch-content">
-                    <div class="arch-header">
-                        <h3>Enterprise RAG System</h3>
-                    </div>
-                    <p class="arch-description">
-                        Multi-layer RAG architecture combining Azure AI Search hybrid retrieval with intelligent
-                        semantic caching for enterprise document Q&A. Features advanced re-ranking, streaming responses,
-                        and cost-optimized LLM operations achieving 50-70% reduction in API calls.
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="now-pill">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Now · AI Solutions Engineer &amp; MCP Lead at <strong>Profile Software</strong></span>
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Azure OpenAI</span>
-                        <span class="tech-tag">Azure AI Search</span>
-                        <span class="tech-tag">Redis Cache</span>
-                        <span class="tech-tag">Azure Functions</span>
-                        <span class="tech-tag">Python</span>
-                    </div>
-                    <div class="arch-highlights">
-                        <div class="highlight-item">Hybrid search (Vector + BM25)</div>
-                        <div class="highlight-item">Semantic caching layer</div>
-                        <div class="highlight-item">50-70% cost reduction</div>
-                    </div>
-                </div>
-                <div class="arch-arrow">→</div>
-            </a>
 
-            <!-- Architecture 2 -->
-            <a href="architecture-talk-to-data.html" class="arch-card" style="text-decoration: none; color: inherit;">
-                <div class="arch-number">02</div>
-                <div class="arch-content">
-                    <div class="arch-header">
-                        <h3>Talk-to-Data Platform</h3>
-                    </div>
-                    <p class="arch-description">
-                        Multi-agent AI orchestration platform that transforms natural language into actionable insights
-                        across SQL, NoSQL, and unstructured sources. Features self-healing query correction, autonomous
-                        validation, and intelligent visualization with enterprise governance achieving 95% accuracy.
-                    </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Azure OpenAI</span>
-                        <span class="tech-tag">SQL Server 2025</span>
-                        <span class="tech-tag">Azure Purview</span>
-                        <span class="tech-tag">AutoGen</span>
-                        <span class="tech-tag">React</span>
-                    </div>
-                    <div class="arch-highlights">
-                        <div class="highlight-item">Multi-agent orchestration</div>
-                        <div class="highlight-item">Self-healing queries</div>
-                        <div class="highlight-item">95% accuracy on complex queries</div>
-                    </div>
-                </div>
-                <div class="arch-arrow">→</div>
-            </a>
+                    <h1 class="hero-title">
+                        I build <span class="grad">AI agents</span> that hold up in <span class="scribble">regulated</span> industries.
+                    </h1>
 
-            <!-- Architecture 3 -->
-            <a href="architecture-ai-insights.html" class="arch-card" style="text-decoration: none; color: inherit;">
-                <div class="arch-number">03</div>
-                <div class="arch-content">
-                    <div class="arch-header">
-                        <h3>Universal AI Insights Platform</h3>
-                    </div>
-                    <p class="arch-description">
-                        Intelligent multi-model orchestration for cross-industry analytics with cost-optimized AI routing.
-                        Features unified semantic layer, automated KPI discovery, predictive forecasting, and smart caching
-                        that reduces operational costs by 75% while delivering instant insights across any industry.
+                    <p class="hero-lead">
+                        I'm Georgios Sakellariou, an AI Solutions Engineer based in Greece. I lead Model Context Protocol
+                        development at Profile Software: MCP servers, multi-agent systems and fine-tuned LLMs for wealth
+                        management, investment and core banking, from model training to production on cloud or on-premises.
                     </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Azure OpenAI</span>
-                        <span class="tech-tag">Semantic Kernel</span>
-                        <span class="tech-tag">Azure Synapse</span>
-                        <span class="tech-tag">Azure ML</span>
-                        <span class="tech-tag">Power BI</span>
-                    </div>
-                    <div class="arch-highlights">
-                        <div class="highlight-item">Universal semantic layer</div>
-                        <div class="highlight-item">Intelligent model routing</div>
-                        <div class="highlight-item">75% cost reduction</div>
-                    </div>
-                </div>
-                <div class="arch-arrow">→</div>
-            </a>
 
-            <!-- Architecture 4 -->
-            <a href="architecture-idp.html" class="arch-card" style="text-decoration: none; color: inherit;">
-                <div class="arch-number">04</div>
-                <div class="arch-content">
-                    <div class="arch-header">
-                        <h3>Intelligent Document Processing</h3>
+                    <div class="hero-actions">
+                        <a href="#experience" class="btn btn-grad">
+                            See my work
+                            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
                     </div>
-                    <p class="arch-description">
-                        Universal AI-powered document extraction and automation platform with 99%+ accuracy.
-                        Enterprise-grade OCR processing invoices, contracts, forms, receipts, IDs, and medical
-                        records across any industry. Features human-in-the-loop validation, seamless ERP integration,
-                        and complete compliance with GDPR, HIPAA, and SOX.
-                    </p>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Azure Document Intelligence</span>
-                        <span class="tech-tag">Azure OpenAI</span>
-                        <span class="tech-tag">Power Automate</span>
-                        <span class="tech-tag">SAP Integration</span>
-                        <span class="tech-tag">Azure Purview</span>
-                    </div>
-                    <div class="arch-highlights">
-                        <div class="highlight-item">99%+ accuracy OCR</div>
-                        <div class="highlight-item">Human-in-the-loop validation</div>
-                        <div class="highlight-item">20+ pre-trained models</div>
-                    </div>
-                </div>
-                <div class="arch-arrow">→</div>
-            </a>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="about-grid">
-            <!-- Main Content -->
-            <div class="about-main">
-                <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-
-                <div class="about-text">
-                    <p>
-                        I'm an AI & Cloud Solutions Architect specializing in production-grade AI systems that 
-                        transform businesses. My focus is on designing scalable architectures that combine cutting-edge 
-                        AI capabilities with robust cloud infrastructure, ensuring performance, security, and cost 
-                        efficiency at enterprise scale.
-                    </p>
-                    <p>
-                        With a foundation in Electrical & Computer Engineering, specializing in Machine Learning, 
-                        Deep Learning, and Neural Networks, I bridge theoretical AI research with practical business 
-                        applications. My expertise spans the complete AI lifecycle—from architecture design and model 
-                        selection to MLOps implementation and production deployment.
-                    </p>
-                    <p>
-                        I'm passionate about building AI systems that deliver measurable business value while maintaining 
-                        operational excellence. Whether it's implementing GenAI applications, designing data platforms, 
-                        or optimizing cloud infrastructure, I focus on solutions that scale efficiently and evolve with 
-                        your organization's needs.
-                    </p>
+                    <ul class="hero-meta">
+                        <li>
+                            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Volos, Greece
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/george-sakellariou-23m11n13" target="_blank" rel="noopener noreferrer">
+                                <svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/George-Sakellariou" target="_blank" rel="noopener noreferrer">
+                                <svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+                                GitHub
+                            </a>
+                        </li>
+                    </ul>
                 </div>
 
-                <h3 class="subsection-title">Core Expertise</h3>
-                <div class="competencies">
-                    <div class="competency-item">
-                        <div class="competency-icon">🤖</div>
-                        <div class="competency-content">
-                            <h4>AI & Machine Learning</h4>
-                            <p>GenAI applications, LLM orchestration, RAG systems, agentic AI, and production ML pipelines with MLOps best practices</p>
+                <!-- Agent trace card -->
+                <div class="hero-visual">
+                    <span class="sticker s-mcp" aria-hidden="true">MCP</span>
+                    <span class="sticker s-evals" aria-hidden="true">Evals ✓</span>
+                    <span class="sticker s-hitl" aria-hidden="true">Human in the loop</span>
+
+                    <figure class="trace" aria-label="Illustrative agent run using MCP tools, guardrails and human approval">
+                        <div class="trace-head">
+                            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="trace-title">agent-run · wealth-ops</span>
+                            <span class="trace-live"><span class="pulse-dot"></span>live</span>
                         </div>
-                    </div>
-                    <div class="competency-item">
-                        <div class="competency-icon">☁️</div>
-                        <div class="competency-content">
-                            <h4>Cloud Architecture</h4>
-                            <p>Enterprise-scale Azure and AWS solutions, serverless architectures, microservices, and cloud-native application design</p>
-                        </div>
-                    </div>
-                    <div class="competency-item">
-                        <div class="competency-icon">⚡</div>
-                        <div class="competency-content">
-                            <h4>DevOps & Infrastructure</h4>
-                            <p>CI/CD automation, Infrastructure as Code, Kubernetes orchestration, and production deployment strategies</p>
-                        </div>
-                    </div>
+                        <ol class="trace-body">
+                            <li class="t-line"><span class="tag tag-user">user</span><span>Prepare a rebalancing proposal for portfolio <b>P-2041</b> (moderate risk)</span></li>
+                            <li class="t-line"><span class="tag tag-plan">plan</span><span>3 steps → read positions · check suitability · draft orders</span></li>
+                            <li class="t-line"><span class="tag tag-mcp">mcp</span><span><code>wealth.get_positions</code>(portfolio="P-2041") <em>→ 38 holdings · 41 ms</em></span></li>
+                            <li class="t-line"><span class="tag tag-mcp">mcp</span><span><code>risk.suitability_check</code>(profile="moderate") <em>→ drift 6.2% · within policy</em></span></li>
+                            <li class="t-line"><span class="tag tag-guard">guard</span><span>Policy, PII &amp; scope guardrails <em>→ passed</em></span></li>
+                            <li class="t-line"><span class="tag tag-human">human</span><span>Advisor approval requested <em>→ approved</em></span></li>
+                            <li class="t-line"><span class="tag tag-done">done</span><span>Proposal drafted · 4 orders · audit trail <b>#7f3a</b></span></li>
+                        </ol>
+                        <figcaption class="trace-foot">Illustrative run: MCP tools, guardrails and a human decision in one auditable trace.</figcaption>
+                    </figure>
                 </div>
             </div>
 
-            <!-- Sidebar -->
-            <aside class="about-sidebar">
-                <!-- Skills -->
-                <div class="sidebar-card">
-                    <h3>Technical Stack</h3>
+            <!-- Stats -->
+            <div class="container">
+                <ul class="stats">
+                    <li class="stat c-violet reveal">
+                        <span class="stat-num"><span data-count="5">5</span>+</span>
+                        <span class="stat-label">years in applied ML &amp; AI, from biomedical research to banking</span>
+                    </li>
+                    <li class="stat c-pink reveal">
+                        <span class="stat-num" data-count="7">7</span>
+                        <span class="stat-label">enterprise &amp; public-sector AI programmes delivered at PwC</span>
+                    </li>
+                    <li class="stat c-mint reveal">
+                        <span class="stat-num" data-count="5">5</span>
+                        <span class="stat-label">Microsoft &amp; HashiCorp cloud and AI certifications</span>
+                    </li>
+                    <li class="stat c-orange reveal">
+                        <span class="stat-num">10<small>/10</small></span>
+                        <span class="stat-label">MEng thesis grade: deep learning for cardiac function</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-                    <div class="skill-group">
-                        <h4>AI/ML & GenAI</h4>
-                        <div class="skill-tags">
-                            <span>Azure OpenAI</span>
-                            <span>LangChain</span>
-                            <span>AutoGen</span>
-                            <span>Langflow</span>
-                            <span>Hugging Face</span>
-                            <span>PyTorch</span>
-                            <span>TensorFlow</span>
-                            <span>ONNX</span>
-                            <span>Azure ML</span>
+        <!-- Sector marquee -->
+        <div class="marquee-wrap">
+        <div class="marquee" aria-label="Sectors I have delivered AI for">
+            <div class="marquee-track">
+                <ul>
+                    <li>Banking</li><li>Wealth Management</li><li>Investment Management</li><li>Public Sector</li><li>Civil Protection</li><li>National Healthcare</li><li>Energy</li><li>Tax &amp; Revenue</li><li>ESG &amp; Sustainability</li><li>Financial Advisory</li>
+                </ul>
+                <ul aria-hidden="true">
+                    <li>Banking</li><li>Wealth Management</li><li>Investment Management</li><li>Public Sector</li><li>Civil Protection</li><li>National Healthcare</li><li>Energy</li><li>Tax &amp; Revenue</li><li>ESG &amp; Sustainability</li><li>Financial Advisory</li>
+                </ul>
+            </div>
+        </div>
+        </div>
+
+        <!-- 01 Expertise -->
+        <section class="section" id="expertise">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-violet">01</span>What I do</p>
+                    <h2>From model weights to the MCP server that governs them.</h2>
+                    <p class="lead">I work across the whole applied-AI stack: training and evaluating models, wrapping them in agents and tools, and shipping them into enterprise systems with the controls regulated industries need.</p>
+                </header>
+
+                <div class="bento">
+                    <article class="tile tile-hero c-violet reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg></span>
+                            <span class="tile-kicker">Flagship focus</span>
                         </div>
-                    </div>
+                        <h3>MCP &amp; agentic systems</h3>
+                        <p>MCP servers that give AI agents secure, governed access to real business functions, with typed tool interfaces, authentication, access control and audit logging. Multi-agent orchestration for workflows that plan, act and hand off.</p>
 
-                    <div class="skill-group">
-                        <h4>Cloud Platforms</h4>
-                        <div class="skill-tags">
-                            <span>Microsoft Azure</span>
-                            <span>AWS</span>
-                            <span>Azure AI Services</span>
-                            <span>Cognitive Services</span>
+                        <div class="mcp-diagram" aria-hidden="true">
+                            <div class="md-node md-agent">AI agent</div>
+                            <div class="md-wire"><i></i></div>
+                            <div class="md-node md-server">MCP server<small>auth · scopes · audit</small></div>
+                            <div class="md-wire"><i></i></div>
+                            <div class="md-tools">
+                                <span>positions</span><span>orders</span><span>KYC</span><span>core banking</span>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="skill-group">
-                        <h4>Data & Analytics</h4>
-                        <div class="skill-tags">
-                            <span>Azure Synapse</span>
-                            <span>Databricks</span>
-                            <span>PySpark</span>
-                            <span>SQL</span>
-                            <span>Power BI</span>
-                            <span>Pandas</span>
-                            <span>NumPy</span>
+                        <ul class="chips chips-light">
+                            <li>MCP</li><li>LangGraph</li><li>LangChain</li><li>Anthropic</li><li>Azure OpenAI</li>
+                        </ul>
+                    </article>
+
+                    <article class="tile c-pink reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
                         </div>
-                    </div>
+                        <h3>LLM engineering &amp; evals</h3>
+                        <p>Fine-tuning and evaluating local LLMs on proprietary data. Eval suites, guardrails and observability so outputs are accurate, compliant and measurable.</p>
+                        <ul class="chips"><li>Fine-tuning</li><li>Evals</li><li>Langfuse</li><li>Guardrails</li></ul>
+                    </article>
 
-                    <div class="skill-group">
-                        <h4>DevOps & IaC</h4>
-                        <div class="skill-tags">
-                            <span>Docker</span>
-                            <span>Kubernetes</span>
-                            <span>Azure AKS</span>
-                            <span>Terraform</span>
-                            <span>Helm</span>
-                            <span>Azure DevOps</span>
-                            <span>GitLab CI/CD</span>
+                    <article class="tile c-mint reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"/><path d="M14 2v6h6"/><path d="M20 8v4"/><circle cx="17" cy="17" r="3"/><path d="M21 21l-1.8-1.8"/></svg></span>
                         </div>
-                    </div>
+                        <h3>RAG &amp; document AI</h3>
+                        <p>Retrieval that always cites its sources, and extraction with field-level evidence. Anything uncertain goes to a person.</p>
+                        <ul class="chips"><li>AI Search</li><li>Doc Intelligence</li><li>pgvector</li></ul>
+                    </article>
 
-                    <div class="skill-group">
-                        <h4>Development</h4>
-                        <div class="skill-tags">
-                            <span>Python</span>
-                            <span>FastAPI</span>
-                            <span>.NET/C#</span>
-                            <span>React</span>
-                            <span>Git</span>
-                            <span>PowerShell</span>
+                    <article class="tile c-orange reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
                         </div>
-                    </div>
+                        <h3>Enterprise integration</h3>
+                        <p>AI that lives inside the systems people already use: SAP, Microsoft 365, the Power Platform, ERPs and core banking.</p>
+                        <ul class="chips"><li>SAP</li><li>Power Automate</li><li>FastAPI</li><li>ABAP</li></ul>
+                    </article>
 
-                    <div class="skill-group">
-                        <h4>Business Intelligence</h4>
-                        <div class="skill-tags">
-                            <span>Power Platform</span>
-                            <span>Power Automate</span>
-                            <span>Power Apps</span>
-                            <span>Microsoft 365</span>
+                    <article class="tile c-sky reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 11a4 4 0 0 1-1.5 8z"/></svg></span>
+                        </div>
+                        <h3>Cloud, MLOps &amp; on&#8209;prem</h3>
+                        <p>Kubernetes on AKS and EKS, Terraform, Helm and CI/CD, on public cloud or inside the customer's own data centre.</p>
+                        <ul class="chips"><li>Azure</li><li>AWS</li><li>Kubernetes</li><li>Terraform</li></ul>
+                    </article>
+
+                    <article class="tile tile-wide c-yellow reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+                        </div>
+                        <h3>Full-stack product</h3>
+                        <p>Complete products with tests, auth and real users: Laravel, Next.js, FastAPI, .NET and Rust services, designed, built and deployed end to end.</p>
+                        <ul class="chips"><li>Laravel</li><li>Next.js</li><li>TypeScript</li><li>.NET</li><li>Rust</li></ul>
+                    </article>
+
+                    <article class="tile tile-wide c-pink reveal spot">
+                        <div class="tile-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+                        </div>
+                        <h3>Data engineering &amp; ML</h3>
+                        <p>Pipelines and models on real data at national scale: PySpark and Databricks ETL, predictive modelling, anomaly detection and forecasting, plus deep learning on medical signals.</p>
+                        <ul class="chips"><li>PySpark</li><li>Databricks</li><li>Azure ML</li><li>scikit-learn</li><li>PyTorch</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Experience -->
+        <section class="section section-tint" id="experience">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-pink">02</span>Experience</p>
+                    <h2>Where I've shipped AI.</h2>
+                    <p class="lead">Fintech products, national-scale public systems and Big Four consulting engagements, plus two years of biomedical deep-learning research.</p>
+                </header>
+
+                <ol class="timeline">
+                    <!-- Profile Software -->
+                    <li class="role c-violet reveal">
+                        <div class="role-meta">
+                            <span class="role-dates">06/2026 → Present</span>
+                            <span class="role-org"><span class="org-mark" aria-hidden="true">PS</span>Profile Software</span>
+                            <span class="badge badge-live"><span class="pulse-dot"></span>Current</span>
+                        </div>
+                        <div class="role-card">
+                            <h3>AI Solutions Engineer &amp; MCP Lead</h3>
+                            <p class="role-sub">Fintech · wealth, investment &amp; banking platforms</p>
+                            <p>Building AI-powered capabilities across Profile Software's fintech product suite, and delivering end-to-end AI products to financial clients, from model training to production on cloud or on-premises.</p>
+                            <ul class="ticks">
+                                <li>Leading MCP development across the company's financial and banking tools: MCP servers that give AI agents secure, governed access to wealth, investment and core-banking functions.</li>
+                                <li>Designing the MCP server layer for the SaaS platform, including tool interfaces, authentication, access control and audit logging for enterprise-grade agent integration.</li>
+                                <li>Designing and deploying multi-agent systems that carry out complex financial workflows through LLM orchestration, planning and MCP-based tool integration.</li>
+                                <li>Training, fine-tuning and evaluating local LLMs on proprietary financial data for accurate, compliant outputs.</li>
+                                <li>Engineering guardrails, evals and human-in-the-loop controls so agentic systems stay reliable and auditable.</li>
+                                <li>Working with product and engineering teams to take generative AI from prototype to secure, scalable production in regulated environments.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- EY -->
+                    <li class="role c-yellow reveal">
+                        <div class="role-meta">
+                            <span class="role-dates">04/2026 → 06/2026</span>
+                            <span class="role-org"><span class="org-mark" aria-hidden="true">EY</span>Ernst &amp; Young</span>
+                        </div>
+                        <div class="role-card">
+                            <h3>Experienced AI Professional</h3>
+                            <p class="role-sub">Civil Protection Ministry of Greece · AI Technical Lead</p>
+                            <ul class="ticks">
+                                <li>Drove the design and delivery of strategic AI initiatives for the Civil Protection Ministry of Greece across multiple programmes in AI adoption, intelligent automation and data-driven solutions.</li>
+                                <li>Provided technical guidance across AI, data and cloud workstreams, covering solution architecture, technical delivery and the execution of large-scale public-sector initiatives.</li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- PwC -->
+                    <li class="role c-orange reveal">
+                        <div class="role-meta">
+                            <span class="role-dates">06/2024 → 03/2026</span>
+                            <span class="role-org"><span class="org-mark" aria-hidden="true">PwC</span>PricewaterhouseCoopers</span>
+                        </div>
+                        <div class="role-card">
+                            <h3>Associate AI Engineer</h3>
+                            <p class="role-sub">Seven enterprise &amp; public-sector AI programmes</p>
+                            <div class="projects">
+                                <article class="project c-mint">
+                                    <span class="project-tag">ESG</span>
+                                    <h4>Sustainability Intelligence Platform</h4>
+                                    <p>Led design and delivery of an ESG platform for CSRD, ESRS and EU Taxonomy, covering automated double materiality, real-time KPI dashboards and GRI / ISSB / TCFD reporting pipelines.</p>
+                                </article>
+                                <article class="project c-sky">
+                                    <span class="project-tag">Healthcare</span>
+                                    <h4>National Electronic Health Record (IDIKA)</h4>
+                                    <p>Led AI/ML model development for Greece's first nationwide healthcare digitisation initiative: predictive models and scalable ETL on Azure ML, Databricks and PySpark.</p>
+                                </article>
+                                <article class="project c-orange">
+                                    <span class="project-tag">Energy</span>
+                                    <h4>HRaklis Copilot · Helleniq Digital</h4>
+                                    <p>Independently designed and built an SAP-integrated HR copilot, recognised in Greek business media as the energy sector's first virtual assistant with full enterprise-system integration.</p>
+                                </article>
+                                <article class="project c-violet">
+                                    <span class="project-tag">Banking</span>
+                                    <h4>Piraeus Bank Reporting System</h4>
+                                    <p>Built ML models and backend services for one of Greece's most autonomous banking analytics systems, covering automated reporting, trend analysis and regulatory compliance.</p>
+                                </article>
+                                <article class="project c-pink">
+                                    <span class="project-tag">Public finance</span>
+                                    <h4>AADE Control Tower</h4>
+                                    <p>Delivered ML-driven insights for the Independent Authority for Public Revenue: real-time monitoring, anomaly detection and decision support across taxation and revenue flows.</p>
+                                </article>
+                                <article class="project c-yellow">
+                                    <span class="project-tag">Document AI</span>
+                                    <h4>Tender Certificate Automation</h4>
+                                    <p>Built enterprise web apps on AKS that use Azure GPT models and Document Intelligence to parse and classify tender documents and fill their templates.</p>
+                                </article>
+                                <article class="project project-wide c-sky">
+                                    <span class="project-tag">Automation</span>
+                                    <h4>Multi-Platform Enterprise AI Integration</h4>
+                                    <p>Deployed automation agents across client intranets, SAP modules and Microsoft 365, with FastAPI REST services and custom ABAP integrations for document processing, approvals and smart routing.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Research -->
+                    <li class="role c-mint reveal">
+                        <div class="role-meta">
+                            <span class="role-dates">11/2021 → 10/2023</span>
+                            <span class="role-org"><span class="org-mark" aria-hidden="true">SP</span>Signal Processing &amp; Biomedical Technology Unit</span>
+                        </div>
+                        <div class="role-card">
+                            <h3>Research Assistant</h3>
+                            <p class="role-sub">Biomedical signal &amp; image processing</p>
+                            <ul class="ticks">
+                                <li>Applied AI and ML to biomedical signals and images to improve clinical diagnostics and the interpretation of medical data.</li>
+                                <li>Designed, trained and validated deep-learning models, mainly CNNs in PyTorch and TensorFlow, on echocardiographic and physiological signals.</li>
+                                <li>Ran preprocessing and feature engineering on large medical datasets, and contributed to scientific papers and research documentation.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 03 Reference architectures -->
+        <section class="section" id="work">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-mint">03</span>Reference architectures</p>
+                    <h2>Blueprints for recurring enterprise AI problems.</h2>
+                    <p class="lead">Four architectures, each documented in depth with a component breakdown, a request-by-request walkthrough and an interactive demo that runs in your browser.</p>
+                </header>
+
+                <div class="arch-grid">
+                    <article class="arch-card c-mint reveal spot">
+                        <div class="arch-visual" aria-hidden="true">
+                            <span>Ingest</span><i></i><span>Embed</span><i></i><span>Retrieve</span><i></i><span class="hot">Answer</span>
+                        </div>
+                        <div class="arch-body">
+                            <span class="arch-num">01</span>
+                            <h3>Enterprise RAG System</h3>
+                            <p>Hybrid retrieval (vector + BM25), cross-encoder re-ranking and a semantic cache in front of the LLM, for grounded, cited answers over enterprise documents at a fraction of the cost.</p>
+                            <ul class="chips"><li>Azure OpenAI</li><li>AI Search</li><li>Redis</li><li>Functions</li></ul>
+                            <div class="arch-actions">
+                                <a href="architecture-rag.html" class="link-arrow">Read the architecture <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                                <a href="interactive-rag-demo/" class="btn btn-sm btn-soft"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Live demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="arch-card c-sky reveal spot">
+                        <div class="arch-visual" aria-hidden="true">
+                            <span>Question</span><i></i><span>Agents</span><i></i><span>SQL ⟲</span><i></i><span class="hot">Insight</span>
+                        </div>
+                        <div class="arch-body">
+                            <span class="arch-num">02</span>
+                            <h3>Talk-to-Data Platform</h3>
+                            <p>Multi-agent natural language to SQL across SQL, NoSQL and unstructured sources, with self-healing queries, validation agents and governance built in.</p>
+                            <ul class="chips"><li>Azure OpenAI</li><li>AutoGen</li><li>SQL Server</li><li>Purview</li></ul>
+                            <div class="arch-actions">
+                                <a href="architecture-talk-to-data.html" class="link-arrow">Read the architecture <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                                <a href="interactive-talk-to-data-demo/" class="btn btn-sm btn-soft"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Live demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="arch-card c-violet reveal spot">
+                        <div class="arch-visual" aria-hidden="true">
+                            <span>Query</span><i></i><span>Semantic</span><i></i><span>Router</span><i></i><span class="hot">Forecast</span>
+                        </div>
+                        <div class="arch-body">
+                            <span class="arch-num">03</span>
+                            <h3>Universal AI Insights Platform</h3>
+                            <p>A universal semantic layer plus cost-aware model routing. Simple lookups go to fast models, forecasting goes to reasoning models, and repeat questions are answered from cache.</p>
+                            <ul class="chips"><li>Semantic Kernel</li><li>Synapse</li><li>Azure ML</li><li>Power BI</li></ul>
+                            <div class="arch-actions">
+                                <a href="architecture-ai-insights.html" class="link-arrow">Read the architecture <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                                <a href="interactive-ai-insights-demo/" class="btn btn-sm btn-soft"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Live demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="arch-card c-orange reveal spot">
+                        <div class="arch-visual" aria-hidden="true">
+                            <span>Upload</span><i></i><span>OCR</span><i></i><span>Validate</span><i></i><span class="hot">ERP</span>
+                        </div>
+                        <div class="arch-body">
+                            <span class="arch-num">04</span>
+                            <h3>Intelligent Document Processing</h3>
+                            <p>Document-to-data for invoices, contracts, forms and IDs: OCR, LLM extraction, validation and human-in-the-loop review, with ERP integration at the end of the line.</p>
+                            <ul class="chips"><li>Doc Intelligence</li><li>Azure OpenAI</li><li>Power Automate</li><li>SAP</li></ul>
+                            <div class="arch-actions">
+                                <a href="architecture-idp.html" class="link-arrow">Read the architecture <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                                <a href="interactive-idp-demo/" class="btn btn-sm btn-soft"><svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Live demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Lab -->
+        <section class="section section-lab" id="lab">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-orange">04</span>The Lab</p>
+                    <h2>Products I design and ship end to end.</h2>
+                    <p class="lead">Alongside client work I build complete products, mostly Greek-first and for Greek businesses. Names, clients and code stay private, so this section shows the shape of the work rather than the details.</p>
+                </header>
+
+                <div class="lab-grid">
+                    <article class="lab-card c-violet reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg></span>
+                            <span class="lab-cat">Multi-agent</span>
+                        </div>
+                        <h3>AI workforce orchestrator</h3>
+                        <p>A command centre where eight role-specialised agents (architect, developers, QA, security, DevOps) plan, build and review together, with real tool access, DAG workflows and live streaming.</p>
+                        <ul class="chips chips-mono"><li>Next.js</li><li>Claude API</li><li>PostgreSQL</li><li>SSE</li></ul>
+                    </article>
+
+                    <article class="lab-card c-pink reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></span>
+                            <span class="lab-cat">Order automation</span>
+                        </div>
+                        <h3>Voice-note to ERP order intake</h3>
+                        <p>Customers order the way they already do, by voice note, chat, email or a photo of a handwritten list. Orders land in the ERP with codes, prices and stock checked. Uncertain lines go to a person with a specific question.</p>
+                        <ul class="chips chips-mono"><li>Laravel</li><li>LLM gateway</li><li>Vision</li><li>ERP</li></ul>
+                    </article>
+
+                    <article class="lab-card c-mint reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+                            <span class="lab-cat">Email AI</span>
+                        </div>
+                        <h3>Inbox triage for a regulated firm</h3>
+                        <p>Reads, classifies and routes incoming email using the firm's own workflow terms. Every extracted value carries a verbatim quote, IDs and IBANs must pass checksums, and access codes are masked before any model sees them.</p>
+                        <ul class="chips chips-mono"><li>Laravel</li><li>Claude</li><li>Pest</li></ul>
+                    </article>
+
+                    <article class="lab-card c-sky reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg></span>
+                            <span class="lab-cat">Operations platform</span>
+                        </div>
+                        <h3>Operations OS for financial advisory</h3>
+                        <p>Contacts, cases, workflows, collections and commissions for staff and external partners: nine roles, 2FA and passkeys, Microsoft sign-in, and business rules stored as versioned data rather than code.</p>
+                        <ul class="chips chips-mono"><li>Laravel 13</li><li>Inertia</li><li>React 19</li><li>PostgreSQL</li></ul>
+                    </article>
+
+                    <article class="lab-card c-orange reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></span>
+                            <span class="lab-cat">Fintech</span>
+                        </div>
+                        <h3>Debt-restructuring decision tools</h3>
+                        <p>Eligibility engines for Greek insolvency procedures, amortisation scenarios, side-by-side loan comparisons and AI-written recommendations, exported as proposal documents.</p>
+                        <ul class="chips chips-mono"><li>Livewire</li><li>Rust</li><li>Next.js</li><li>Claude</li></ul>
+                    </article>
+
+                    <article class="lab-card c-yellow reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
+                            <span class="lab-cat">SaaS · live</span>
+                        </div>
+                        <h3>Property-management platform</h3>
+                        <p>A live product for building managers: expense allocation by ownership share, atomic monthly billing, PDF bills with payment QR codes, and an AI assistant limited to scoped, read-only tools.</p>
+                        <ul class="chips chips-mono"><li>Next.js 16</li><li>Supabase RLS</li><li>Docker</li></ul>
+                    </article>
+
+                    <article class="lab-card c-pink reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+                            <span class="lab-cat">Generative media</span>
+                        </div>
+                        <h3>AI product photoshoot studio</h3>
+                        <p>Real product photos in, marketing images and short videos out. Claude plans each shot, writes the prompts and quality-checks every result, and a person approves before anything is delivered.</p>
+                        <ul class="chips chips-mono"><li>Laravel</li><li>Claude</li><li>Gen video</li></ul>
+                    </article>
+
+                    <article class="lab-card c-violet reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+                            <span class="lab-cat">Toolkit</span>
+                        </div>
+                        <h3>Greek-first AI delivery toolkit</h3>
+                        <p>Shared foundations for client builds: a model-agnostic gateway, Greek text normalisation and validators, templates for talk-to-data, extraction, RAG and agent ops, with EU AI Act Article 50 transparency built in.</p>
+                        <ul class="chips chips-mono"><li>Python</li><li>LiteLLM</li><li>sqlglot</li><li>Evals</li></ul>
+                    </article>
+
+                    <article class="lab-card c-mint reveal spot">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+                            <span class="lab-cat">Marketplace</span>
+                        </div>
+                        <h3>AI-to-expert marketplace</h3>
+                        <p>When an AI conversation reaches its limit, semantic matching finds the right human expert, who joins a live video call already briefed on the conversation so far.</p>
+                        <ul class="chips chips-mono"><li>Next.js</li><li>pgvector</li><li>Stripe Connect</li></ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 Principles -->
+        <section class="section section-sun" id="principles">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-sky">05</span>Principles</p>
+                    <h2>How I build AI that holds up in production.</h2>
+                    <p class="lead">These rules recur across everything I ship, whether it's a bank's agent platform or a two-person product.</p>
+                </header>
+
+                <ol class="principles">
+                    <li class="principle c-violet reveal">
+                        <span class="p-num">01</span>
+                        <h3>The model proposes, code decides.</h3>
+                        <p>No model output reaches a client system without first passing a deterministic validator or a person.</p>
+                    </li>
+                    <li class="principle c-pink reveal">
+                        <span class="p-num">02</span>
+                        <h3>No citation, no answer.</h3>
+                        <p>Grounding is enforced in the retrieval layer itself, never just requested in a prompt.</p>
+                    </li>
+                    <li class="principle c-orange reveal">
+                        <span class="p-num">03</span>
+                        <h3>Confidence is not a gate.</h3>
+                        <p>Models report near-certainty for almost everything. My gates use evidence in the source, the margin to the runner-up, history and checksums.</p>
+                    </li>
+                    <li class="principle c-mint reveal">
+                        <span class="p-num">04</span>
+                        <h3>Secrets never reach a model.</h3>
+                        <p>Credentials and access codes are masked in code before anything is stored or sent for inference.</p>
+                    </li>
+                    <li class="principle c-sky reveal">
+                        <span class="p-num">05</span>
+                        <h3>Models are swappable.</h3>
+                        <p>Every call goes through a gateway, so changing a model takes a config change and an eval run, not a rewrite.</p>
+                    </li>
+                    <li class="principle c-yellow reveal">
+                        <span class="p-num">06</span>
+                        <h3>Humans decide the hard cases.</h3>
+                        <p>Uncertain items reach a person with a specific question, and every action leaves an audit trail.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 06 Education & certifications -->
+        <section class="section" id="education">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-yellow">06</span>Education &amp; credentials</p>
+                    <h2>An engineering foundation, kept current.</h2>
+                </header>
+
+                <div class="edu-grid">
+                    <article class="edu-card c-mint reveal">
+                        <div class="lab-top">
+                            <span class="tile-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                            <span class="lab-cat">Thessaloniki, Greece</span>
+                        </div>
+                        <h3>Aristotle University of Thessaloniki</h3>
+                        <p class="edu-degree">BSc &amp; MEng in Electrical and Computer Engineering</p>
+                        <p class="edu-meta">61 / 61 subjects · 393 ECTS</p>
+
+                        <div class="thesis">
+                            <span class="thesis-grade" aria-label="Grade 10 out of 10"><b>10</b><small>/10</small></span>
+                            <div>
+                                <span class="thesis-label">Thesis</span>
+                                <p>Development of a deep-learning inference model for left ventricular ejection fraction (LVEF) calculation and cardiac function assessment.</p>
+                            </div>
+                        </div>
+
+                        <ul class="chips"><li>Deep learning</li><li>CNNs / RNNs</li><li>Signal processing</li><li>Feature engineering</li><li>Big-data analytics</li></ul>
+                    </article>
+
+                    <div class="edu-side">
+                        <article class="cert-card reveal">
+                            <h3>Certifications</h3>
+                            <ul class="certs">
+                                <li class="c-sky"><span class="cert-code">AI-102</span>Microsoft Certified: Azure AI Engineer Associate</li>
+                                <li class="c-violet"><span class="cert-code">AZ-204</span>Microsoft Certified: Azure Developer Associate</li>
+                                <li class="c-mint"><span class="cert-code">AZ-900</span>Microsoft Certified: Azure Fundamentals</li>
+                                <li class="c-pink"><span class="cert-code">TF-003</span>HashiCorp Certified: Terraform Associate</li>
+                                <li class="c-orange"><span class="cert-code">SAP</span>Power Automate: SAP Integration Specialist</li>
+                            </ul>
+                        </article>
+
+                        <div class="mini-grid">
+                            <article class="mini-card c-violet reveal">
+                                <h3>Languages</h3>
+                                <p><b>Greek</b> · native</p>
+                                <p><b>English</b> · professional working proficiency</p>
+                            </article>
+                            <article class="mini-card c-orange reveal">
+                                <h3>Off the clock</h3>
+                                <p>Trail running, the gym, and travelling.</p>
+                            </article>
                         </div>
                     </div>
                 </div>
-
-            </aside>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="contact-content">
-            <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
-            <p class="section-subtitle">
-                Interested in discussing AI architecture, cloud solutions, or exploring collaboration opportunities? 
-                I'm always open to connecting with fellow technologists and business leaders.
-            </p>
-
-            <div class="contact-grid">
-                <a href="mailto:gsakel25@gmail.com" class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                            <polyline points="22,6 12,13 2,6"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span class="contact-label">Email</span>
-                        <span class="contact-value">gsakel25@gmail.com</span>
-                    </div>
-                </a>
-
-                <a href="https://www.linkedin.com/in/george-sakellariou-23m11n13" target="_blank" rel="noopener noreferrer" class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span class="contact-label">LinkedIn</span>
-                        <span class="contact-value">george-sakellariou</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/George-Sakellariou" target="_blank" rel="noopener noreferrer" class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-info">
-                        <span class="contact-label">GitHub</span>
-                        <span class="contact-value">George-Sakellariou</span>
-                    </div>
-                </a>
             </div>
+        </section>
 
-            <div class="location">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Based in Volos, Greece</span>
+        <!-- 07 Toolbox -->
+        <section class="section section-tint" id="stack">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow"><span class="eyebrow-num c-pink">07</span>Toolbox</p>
+                    <h2>The stack I reach for.</h2>
+                </header>
+
+                <div class="stack-grid">
+                    <article class="stack-group c-violet reveal">
+                        <h3>AI &amp; LLM engineering</h3>
+                        <ul class="chips"><li>MCP</li><li>LangGraph</li><li>LangChain</li><li>Langfuse</li><li>Anthropic</li><li>Azure OpenAI</li><li>Hugging Face</li><li>PyTorch</li><li>TensorFlow</li><li>ONNX</li></ul>
+                    </article>
+                    <article class="stack-group c-pink reveal">
+                        <h3>Agentic AI &amp; LLMOps</h3>
+                        <ul class="chips"><li>Multi-agent orchestration</li><li>Fine-tuning</li><li>Evals</li><li>LLM observability</li><li>Guardrails</li><li>Human-in-the-loop</li></ul>
+                    </article>
+                    <article class="stack-group c-sky reveal">
+                        <h3>Full-stack development</h3>
+                        <ul class="chips"><li>PHP · Laravel</li><li>Livewire</li><li>Python · FastAPI</li><li>TypeScript · Next.js</li><li>React</li><li>.NET · ASP.NET Core</li><li>Blazor</li><li>Rust</li><li>REST APIs</li></ul>
+                    </article>
+                    <article class="stack-group c-mint reveal">
+                        <h3>Cloud platforms</h3>
+                        <ul class="chips"><li>AWS · EKS</li><li>SageMaker</li><li>Azure · AKS</li><li>Azure ML</li><li>Document Intelligence</li><li>Oracle Cloud</li><li>Power Platform</li></ul>
+                    </article>
+                    <article class="stack-group c-orange reveal">
+                        <h3>Containers &amp; DevOps</h3>
+                        <ul class="chips"><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Terraform</li><li>GitLab CI</li><li>Azure DevOps</li><li>Jenkins</li><li>Git</li></ul>
+                    </article>
+                    <article class="stack-group c-yellow reveal">
+                        <h3>Data &amp; ML</h3>
+                        <ul class="chips"><li>PySpark</li><li>Databricks</li><li>SQL</li><li>PostgreSQL</li><li>NumPy</li><li>Pandas</li><li>scikit-learn</li></ul>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-panel reveal">
+                    <div class="contact-copy">
+                        <p class="eyebrow eyebrow-light"><span class="eyebrow-num">08</span>Contact</p>
+                        <h2>Let's build AI that earns trust.</h2>
+                        <p>I'm always glad to talk about agentic AI, MCP and enterprise LLM systems, especially in finance and the public sector.</p>
+                    </div>
+                    <div class="contact-actions">
+                        <div class="email-row">
+                            <a href="mailto:gsakel25@gmail.com" class="btn btn-white">
+                                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                                gsakel25@gmail.com
+                            </a>
+                            <button type="button" class="btn btn-glass copy-email" data-email="gsakel25@gmail.com" aria-label="Copy email address">
+                                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <div class="social-row">
+                            <a href="https://www.linkedin.com/in/george-sakellariou-23m11n13" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                                <svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com/George-Sakellariou" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                                <svg class="i i-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg>
+                                GitHub
+                            </a>
+                        </div>
+                        <p class="contact-meta">
+                            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Volos, Greece · working in Greek &amp; English
+                        </p>
+                    </div>
+                    <span class="contact-deco d1" aria-hidden="true"></span>
+                    <span class="contact-deco d2" aria-hidden="true"></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Georgios Sakellariou</p>
-            <p>AI & Cloud Solutions Architecture</p>
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Georgios Sakellariou</p>
+            <nav aria-label="Footer">
+                <a href="#expertise">Expertise</a>
+                <a href="#experience">Experience</a>
+                <a href="#work">Architectures</a>
+                <a href="#lab">Lab</a>
+                <a href="#top">Back to top ↑</a>
+            </nav>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="assets/js/site.js" defer></script>
 </body>
 </html>

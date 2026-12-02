@@ -5,1004 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Universal AI Insights Platform | Georgios Sakellariou</title>
     <meta name="description" content="Intelligent multi-model orchestration platform for cross-industry analytics with cost-optimized AI routing, reducing operational costs by 75% while maintaining enterprise-grade accuracy.">
-
+    <meta name="theme-color" content="#FFFAF3">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Universal AI Insights Platform | Georgios Sakellariou">
+    <meta property="og:description" content="Intelligent multi-model orchestration platform for cross-industry analytics with cost-optimized AI routing, reducing operational costs by 75% while maintaining enterprise-grade accuracy.">
+    <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://gsakellariou.dev/architecture-ai-insights.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* ===================================
-           ARCHITECTURE PAGE STYLES
-           =================================== */
-
-        .arch-page {
-            background: var(--bg-primary);
-            min-height: 100vh;
-        }
-
-        /* Amber/Yellow Accent Override */
-        :root {
-            --accent-amber: #F59E0B;
-            --accent-amber-light: #FBBF24;
-            --accent-amber-glow: rgba(245, 158, 11, 0.3);
-            --accent-amber-gradient: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
-        }
-
-        .gradient-text {
-            background: var(--accent-amber-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .flow-arrow {
-            color: var(--accent-amber);
-        }
-
-        .step-number {
-            background: var(--accent-amber-gradient);
-            box-shadow: 0 4px 20px var(--accent-amber-glow);
-        }
-
-        .flow-step::before {
-            background: linear-gradient(to bottom, var(--accent-amber), transparent);
-        }
-
-        /* Back Button */
-        .back-button {
-            position: fixed;
-            top: 90px;
-            left: var(--spacing-xl);
-            z-index: 100;
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            padding: var(--spacing-sm) var(--spacing-md);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all var(--transition-base);
-            backdrop-filter: blur(20px);
-        }
-
-        .back-button:hover {
-            border-color: var(--accent-primary);
-            color: var(--text-primary);
-            transform: translateX(-4px);
-        }
-
-        .back-button::before {
-            content: '←';
-            font-size: 1.25rem;
-            transition: transform var(--transition-base);
-        }
-
-        .back-button:hover::before {
-            transform: translateX(-2px);
-        }
-
-        /* Hero Section */
-        .arch-hero {
-            padding: calc(var(--spacing-3xl) + 80px) var(--spacing-xl) var(--spacing-3xl);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .arch-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .arch-hero-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .arch-hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: var(--spacing-md);
-            line-height: 1.2;
-        }
-
-        .arch-hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-lg);
-            font-weight: 500;
-        }
-
-        .arch-hero .description {
-            font-size: 1.125rem;
-            color: var(--text-tertiary);
-            line-height: 1.8;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* Challenge Section */
-        .challenge-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .challenge-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .challenge-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-        }
-
-        .challenge-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-lg);
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .challenge-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent-gradient);
-            transform: scaleY(0);
-            transition: transform var(--transition-base);
-        }
-
-        .challenge-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-        }
-
-        .challenge-card:hover::before {
-            transform: scaleY(1);
-        }
-
-        .challenge-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(245, 158, 11, 0.1);
-            border-radius: 8px;
-            font-size: 1.5rem;
-            margin-bottom: var(--spacing-md);
-        }
-
-        .challenge-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        /* Diagram Section */
-        .diagram-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .diagram-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .diagram-container {
-            margin-top: var(--spacing-xl);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            overflow-x: auto;
-        }
-
-        .diagram-flow {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-lg);
-            min-width: 600px;
-        }
-
-        .flow-stage {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        .stage-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-tertiary);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .flow-components {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-md);
-        }
-
-        .flow-component {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-md);
-            text-align: center;
-            transition: all var(--transition-base);
-            position: relative;
-        }
-
-        .flow-component:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .flow-component.highlight {
-            background: rgba(139, 92, 246, 0.15);
-            border-color: rgba(139, 92, 246, 0.5);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
-        }
-
-        .flow-component.highlight:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
-
-        .component-title {
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: var(--spacing-xs);
-            color: var(--text-primary);
-        }
-
-        .component-subtitle {
-            font-size: 0.8125rem;
-            color: var(--text-tertiary);
-        }
-
-        .component-list {
-            list-style: none;
-            padding: 0;
-            margin: var(--spacing-xs) 0 0 0;
-            font-size: 0.75rem;
-            color: var(--text-tertiary);
-        }
-
-        .component-list li {
-            padding: 0.25rem 0;
-        }
-
-        .flow-arrow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-primary);
-            font-size: 1.5rem;
-            margin: var(--spacing-sm) 0;
-        }
-
-        /* Tier boxes */
-        .tier-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-md);
-        }
-
-        .tier-box {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: var(--spacing-sm);
-            text-align: center;
-        }
-
-        .tier-name {
-            font-weight: 600;
-            font-size: 0.875rem;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
-
-        .tier-cost {
-            font-size: 0.75rem;
-            color: var(--accent-primary);
-            font-weight: 700;
-        }
-
-        .tier-model {
-            font-size: 0.7rem;
-            color: var(--text-tertiary);
-            margin-top: 0.25rem;
-        }
-
-        /* Color coding for stages */
-        .stage-semantic .flow-component { border-left: 3px solid #0078D4; }
-        .stage-integration .flow-component { border-left: 3px solid #6B7280; }
-        .stage-router .flow-component { border-left: 3px solid #8B5CF6; }
-        .stage-analytics .flow-component { border-left: 3px solid #10B981; }
-        .stage-viz .flow-component { border-left: 3px solid #F59E0B; }
-        .stage-cost .flow-component { border-left: 3px solid #00d4ff; }
-        .stage-collab .flow-component { border-left: 3px solid #EC4899; }
-
-        /* Components Grid */
-        .components-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .components-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .components-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-        }
-
-        .component-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-xl);
-            transition: all var(--transition-base);
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        .component-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        .component-icon {
-            font-size: 2.5rem;
-            line-height: 1;
-        }
-
-        .component-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .azure-service {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 120, 212, 0.1);
-            color: #0078D4;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .component-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        /* Data Flow Section */
-        .dataflow-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .dataflow-content {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .flow-timeline {
-            margin-top: var(--spacing-xl);
-            position: relative;
-        }
-
-        .flow-step {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-xl);
-            position: relative;
-        }
-
-        .flow-step::before {
-            content: '';
-            position: absolute;
-            left: 30px;
-            top: 60px;
-            bottom: -40px;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-primary), transparent);
-        }
-
-        .flow-step:last-child::before {
-            display: none;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: var(--accent-gradient);
-            color: var(--bg-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .step-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-lg);
-            transition: all var(--transition-base);
-        }
-
-        .step-content:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateX(8px);
-        }
-
-        .step-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-        }
-
-        .step-description {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .step-badge {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            background: rgba(245, 158, 11, 0.1);
-            color: var(--accent-amber);
-            border-radius: 50px;
-            font-weight: 600;
-            margin-right: var(--spacing-xs);
-            margin-top: var(--spacing-xs);
-        }
-
-        .step-tier {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-right: var(--spacing-xs);
-            margin-top: var(--spacing-xs);
-        }
-
-        .step-tier.fast { background: rgba(0, 255, 136, 0.1); color: var(--success); }
-        .step-tier.standard { background: rgba(255, 170, 0, 0.1); color: var(--warning); }
-        .step-tier.complex { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
-        .step-tier.advanced { background: rgba(139, 92, 246, 0.1); color: #8B5CF6; }
-
-        .step-details {
-            background: var(--bg-elevated);
-            border-radius: 6px;
-            padding: var(--spacing-sm);
-            margin-top: var(--spacing-sm);
-            font-size: 0.875rem;
-        }
-
-        .step-details ul {
-            list-style: none;
-            padding-left: 0;
-            margin: 0;
-        }
-
-        .step-details li {
-            color: var(--text-tertiary);
-            padding: 0.25rem 0;
-            position: relative;
-            padding-left: 1.25rem;
-        }
-
-        .step-details li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: var(--accent-primary);
-        }
-
-        .step-result {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: rgba(0, 255, 136, 0.05);
-            border-left: 3px solid var(--success);
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .step-code {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: var(--bg-primary);
-            border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8125rem;
-            color: var(--accent-primary);
-            overflow-x: auto;
-            white-space: pre-wrap;
-        }
-
-        .step-cost {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: rgba(245, 158, 11, 0.05);
-            border-left: 3px solid var(--accent-amber);
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        /* Industry Adaptability Section */
-        .industry-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .industry-content {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .industry-grid {
-            display: grid;
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-        }
-
-        .industry-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-lg);
-            transition: all var(--transition-base);
-        }
-
-        .industry-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateX(4px);
-        }
-
-        .industry-name {
-            font-weight: 700;
-            font-size: 1.125rem;
-            color: var(--accent-primary);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .industry-query {
-            font-style: italic;
-            color: var(--text-tertiary);
-            margin-bottom: var(--spacing-sm);
-            font-size: 0.9375rem;
-        }
-
-        .industry-details {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            line-height: 1.7;
-        }
-
-        .industry-details ul {
-            list-style: none;
-            padding: 0;
-            margin: var(--spacing-xs) 0 0 0;
-        }
-
-        .industry-details li {
-            padding: 0.25rem 0;
-            position: relative;
-            padding-left: 1.25rem;
-        }
-
-        .industry-details li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-primary);
-        }
-
-        /* Cost Optimization Section */
-        .cost-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .cost-content {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .cost-comparison {
-            margin-top: var(--spacing-xl);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-        }
-
-        .comparison-header {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-lg);
-            text-align: center;
-            color: var(--text-primary);
-        }
-
-        .comparison-row {
-            margin-bottom: var(--spacing-lg);
-            padding: var(--spacing-lg);
-            background: var(--bg-card);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-
-        .comparison-title {
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-        }
-
-        .comparison-details {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .savings-highlight {
-            margin-top: var(--spacing-lg);
-            padding: var(--spacing-lg);
-            background: rgba(0, 255, 136, 0.1);
-            border: 2px solid var(--success);
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .savings-amount {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--success);
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .savings-text {
-            font-size: 1rem;
-            color: var(--text-secondary);
-        }
-
-        /* Callout Box */
-        .callout-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .callout-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .callout-box {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .callout-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--accent-amber-gradient);
-        }
-
-        .callout-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-md);
-            color: var(--text-primary);
-        }
-
-        .callout-text {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        /* Interactive Demo CTA */
-        .interactive-demo-cta {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-primary);
-        }
-
-        .demo-cta-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .demo-cta-box {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
-            border: 2px solid rgba(139, 92, 246, 0.3);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            text-align: center;
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .demo-cta-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .demo-cta-box:hover::before {
-            left: 100%;
-        }
-
-        .demo-cta-box:hover {
-            border-color: rgba(139, 92, 246, 0.5);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(139, 92, 246, 0.2);
-        }
-
-        .demo-cta-icon {
-            font-size: 3rem;
-            margin-bottom: var(--spacing-md);
-            animation: pulse-demo 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-demo {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        .demo-cta-box h3 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-        }
-
-        .demo-cta-box p {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-lg);
-            line-height: 1.7;
-        }
-
-        .demo-cta-features {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-lg);
-            flex-wrap: wrap;
-        }
-
-        .demo-feature {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            font-size: 0.875rem;
-            color: var(--text-tertiary);
-        }
-
-        .demo-feature::before {
-            content: '✓';
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 20px;
-            background: rgba(139, 92, 246, 0.2);
-            color: #8B5CF6;
-            border-radius: 50%;
-            font-weight: 700;
-        }
-
-        /* Footer CTA */
-        .arch-footer {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .arch-footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .arch-footer h2 {
-            font-size: 2rem;
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .footer-buttons {
-            display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: var(--spacing-xl);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .back-button {
-                left: var(--spacing-md);
-                top: 80px;
-            }
-
-            .arch-hero {
-                padding: calc(var(--spacing-xl) + 80px) var(--spacing-md) var(--spacing-xl);
-            }
-
-            .challenge-section,
-            .diagram-section,
-            .components-section,
-            .dataflow-section,
-            .industry-section,
-            .cost-section,
-            .callout-section,
-            .interactive-demo-cta,
-            .arch-footer {
-                padding: var(--spacing-xl) var(--spacing-md);
-            }
-
-            .demo-cta-features {
-                flex-direction: column;
-                align-items: center;
-                gap: var(--spacing-sm);
-            }
-
-            .demo-cta-box h3 {
-                font-size: 1.5rem;
-            }
-
-            .demo-cta-box p {
-                font-size: 1rem;
-            }
-
-            .challenge-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .components-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .tier-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .flow-step {
-                grid-template-columns: 50px 1fr;
-                gap: var(--spacing-md);
-            }
-
-            .step-number {
-                width: 50px;
-                height: 50px;
-                font-size: 1.25rem;
-            }
-
-            .flow-step::before {
-                left: 25px;
-            }
-
-            .footer-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-
-        /* Fade-in animations */
-        .fade-in {
-            opacity: 1;
-            transform: translateY(0);
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/arch.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="arch-page">
-    <div class="cursor-glow"></div>
+<body class="arch-page c-violet">
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-content">
-            <a href="index.html" class="nav-logo">George Sakellariou</a>
-            <div class="nav-links">
-                <a href="index.html#work">Architectures</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+        <div class="nav-bar">
+            <a href="index.html" class="brand" aria-label="Georgios Sakellariou, home">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span class="brand-name">Georgios Sakellariou</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="index.html#expertise">Expertise</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#work" class="active">Architectures</a>
+                <a href="index.html#lab">Lab</a>
+                <a href="index.html#principles">Principles</a>
+            </nav>
+            <a href="index.html#contact" class="btn btn-ink btn-sm nav-cta">Let's talk</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
         </div>
-    </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+            <a href="index.html#expertise">Expertise</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#work">Architectures</a>
+            <a href="index.html#lab">Lab</a>
+            <a href="index.html#principles">Principles</a>
+            <a href="index.html#contact" class="btn btn-ink">Let's talk</a>
+        </nav>
+    </header>
 
-    <!-- Back Button -->
-    <a href="index.html#work" class="back-button">Back to Portfolio</a>
+    <main id="main">
 
     <!-- Hero Section -->
     <section class="arch-hero">
-        <div class="arch-hero-content fade-in">
+        <div class="arch-hero-content reveal">
+            <a href="index.html#work" class="back-button">← All architectures</a>
             <h1><span class="gradient-text">Universal AI Insights Platform</span></h1>
             <p class="subtitle">Intelligent Multi-Model Orchestration for Cross-Industry Analytics</p>
             <p class="description">
@@ -1014,34 +69,34 @@
     <!-- Challenge Section -->
     <section class="challenge-section">
         <div class="challenge-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
                 <p class="section-subtitle">Critical barriers to universal analytics adoption</p>
             </div>
 
             <div class="challenge-grid">
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">🔒</div>
                     <p>
                         Analytics platforms are industry-specific and require extensive customization - what works for retail doesn't work for healthcare, creating silos.
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">⏳</div>
                     <p>
                         Business teams need instant insights but data teams are bottlenecked - weeks of dashboard building for questions that should take seconds.
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">💸</div>
                     <p>
                         AI costs spiral out of control when using GPT-5 for everything - even simple queries consume expensive tokens unnecessarily.
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">📊</div>
                     <p>
                         No single source of truth - different departments use different KPI definitions causing conflicting reports and decision paralysis.
@@ -1054,12 +109,12 @@
     <!-- Diagram Section -->
     <section class="diagram-section">
         <div class="diagram-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
                 <p class="section-subtitle">Intelligent universal platform with cost-optimized AI routing</p>
             </div>
 
-            <div class="diagram-container fade-in">
+            <div class="diagram-container reveal">
                 <div class="diagram-flow">
                     <!-- Stage 1: Universal Semantic Layer -->
                     <div class="flow-stage stage-semantic">
@@ -1293,13 +348,13 @@
     <!-- Components Section -->
     <section class="components-section">
         <div class="components-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
                 <p class="section-subtitle">Eight pillars of intelligent universal analytics</p>
             </div>
 
             <div class="components-grid">
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🌐</div>
                     <h3>Universal Semantic Layer</h3>
                     <div class="azure-service">Azure Synapse + Custom Framework</div>
@@ -1308,7 +363,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🧠</div>
                     <h3>Cost-Optimized AI Orchestrator</h3>
                     <div class="azure-service">Semantic Kernel + Azure OpenAI</div>
@@ -1317,7 +372,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🔗</div>
                     <h3>Universal Data Integration</h3>
                     <div class="azure-service">Azure Synapse Analytics + Fabric OneLake</div>
@@ -1326,7 +381,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">📈</div>
                     <h3>AI-Powered Forecasting</h3>
                     <div class="azure-service">Azure Machine Learning</div>
@@ -1335,7 +390,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🔍</div>
                     <h3>Intelligent Metric Detection</h3>
                     <div class="azure-service">Azure OpenAI (GPT-5) + Custom ML</div>
@@ -1344,7 +399,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">📊</div>
                     <h3>Smart Visualization Layer</h3>
                     <div class="azure-service">Power BI Embedded + React + GPT-4V</div>
@@ -1353,7 +408,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">💰</div>
                     <h3>Real-Time Budget Monitoring</h3>
                     <div class="azure-service">Azure Monitor + Custom Cost Tracker</div>
@@ -1362,7 +417,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">👥</div>
                     <h3>Team Intelligence Sharing</h3>
                     <div class="azure-service">Microsoft 365 + Azure Communication Services</div>
@@ -1377,14 +432,14 @@
     <!-- Data Flow Section -->
     <section class="dataflow-section">
         <div class="dataflow-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">Data Flow: <span class="gradient-text">Question to Predictive Insight</span></h2>
                 <p class="section-subtitle">11-step journey with intelligent routing optimization</p>
             </div>
 
             <div class="flow-timeline">
                 <!-- Step 1 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <div class="step-title">Business User Query</div>
@@ -1397,7 +452,7 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">2</div>
                     <div class="step-content">
                         <div class="step-title">Semantic Layer Interpretation</div>
@@ -1416,7 +471,7 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <div class="step-title">Intelligent Query Routing (The Core Innovation)</div>
@@ -1443,7 +498,7 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">4</div>
                     <div class="step-content">
                         <div class="step-title">Historical Data Retrieval</div>
@@ -1463,7 +518,7 @@
                 </div>
 
                 <!-- Step 5 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">5</div>
                     <div class="step-content">
                         <div class="step-title">Trend Analysis</div>
@@ -1484,7 +539,7 @@
                 </div>
 
                 <!-- Step 6 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">6</div>
                     <div class="step-content">
                         <div class="step-title">Predictive Forecasting</div>
@@ -1509,7 +564,7 @@ Opportunity: New product launch (Feb) could add €500K."</div>
                 </div>
 
                 <!-- Step 7 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">7</div>
                     <div class="step-content">
                         <div class="step-title">Insight Synthesis & Narrative Generation</div>
@@ -1537,7 +592,7 @@ Recommended Actions:
                 </div>
 
                 <!-- Step 8 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">8</div>
                     <div class="step-content">
                         <div class="step-title">Dashboard & Visualization Generation</div>
@@ -1559,7 +614,7 @@ Recommended Actions:
                 </div>
 
                 <!-- Step 9 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">9</div>
                     <div class="step-content">
                         <div class="step-title">Cost Tracking & Optimization Log</div>
@@ -1585,7 +640,7 @@ Recommended Actions:
                 </div>
 
                 <!-- Step 10 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">10</div>
                     <div class="step-content">
                         <div class="step-title">Intelligent Caching (Future Queries)</div>
@@ -1612,7 +667,7 @@ Recommended Actions:
                 </div>
 
                 <!-- Step 11 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">11</div>
                     <div class="step-content">
                         <div class="step-title">Delivered to User</div>
@@ -1636,13 +691,13 @@ Recommended Actions:
     <!-- Industry Adaptability Section -->
     <section class="industry-section">
         <div class="industry-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">One Platform, <span class="gradient-text">Any Industry</span></h2>
                 <p class="section-subtitle">Same query, different context, perfectly adapted insights</p>
             </div>
 
             <div class="industry-grid">
-                <div class="industry-card fade-in">
+                <div class="industry-card reveal">
                     <div class="industry-name">RETAIL</div>
                     <div class="industry-query">"Show Q4 performance and predict Q1"</div>
                     <div class="industry-details">
@@ -1654,7 +709,7 @@ Recommended Actions:
                     </div>
                 </div>
 
-                <div class="industry-card fade-in">
+                <div class="industry-card reveal">
                     <div class="industry-name">HEALTHCARE</div>
                     <div class="industry-query">"Show Q4 performance and predict Q1"</div>
                     <div class="industry-details">
@@ -1666,7 +721,7 @@ Recommended Actions:
                     </div>
                 </div>
 
-                <div class="industry-card fade-in">
+                <div class="industry-card reveal">
                     <div class="industry-name">FINANCE</div>
                     <div class="industry-query">"Show Q4 performance and predict Q1"</div>
                     <div class="industry-details">
@@ -1684,7 +739,7 @@ Recommended Actions:
     <!-- Callout Section -->
     <section class="callout-section">
         <div class="callout-content">
-            <div class="callout-box fade-in">
+            <div class="callout-box reveal">
                 <h3 class="callout-title">Why This Changes Everything</h3>
                 <p class="callout-text">
                     Traditional analytics platforms force you to choose: either expensive customization for your industry, or generic tools that don't fit your business. This platform eliminates that choice with a <strong>universal semantic layer</strong> that adapts to any vertical while <strong>intelligent model routing cuts AI costs by 75%</strong>. Deploy in days, not months—no data engineering required. One platform powering insights for retail, healthcare, finance, manufacturing, and 11+ more industries with the same proven architecture.
@@ -1695,8 +750,8 @@ Recommended Actions:
 
     <!-- Interactive Demo CTA -->
     <section class="interactive-demo-cta">
-        <div class="demo-cta-content fade-in">
-            <a href="interactive-ai-insights-demo/index.html" style="text-decoration: none;">
+        <div class="demo-cta-content reveal">
+            <a href="interactive-ai-insights-demo/index.html">
                 <div class="demo-cta-box">
                     <div class="demo-cta-icon">🎮</div>
                     <h3><span class="gradient-text">See Intelligent Model Routing in Action</span></h3>
@@ -1720,51 +775,32 @@ Recommended Actions:
 
     <!-- Footer CTA -->
     <section class="arch-footer">
-        <div class="arch-footer-content fade-in">
+        <div class="arch-footer-content reveal">
             <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
-            <p class="section-subtitle" style="margin-bottom: 0;">
-                Explore the implementation on GitHub or calculate your potential savings with this platform.
-            </p>
+            <p class="section-subtitle">Happy to walk through the trade-offs, or how this would fit your data, stack and compliance needs.</p>
 
             <div class="footer-buttons">
-                <a href="https://github.com/George-Sakellariou/universal-ai-insights" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    View GitHub Repository
-                </a>
-                <a href="index.html#contact" class="btn btn-secondary">Get in Touch</a>
+                <a href="index.html#contact" class="btn btn-primary">Get in touch</a>
+                <a href="index.html#work" class="btn btn-secondary">All architectures</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+        </main>
+
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Georgios Sakellariou</p>
-            <p>AI & Cloud Solutions Architecture</p>
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Georgios Sakellariou</p>
+            <nav aria-label="Footer">
+                <a href="architecture-rag.html">RAG</a>
+                <a href="architecture-talk-to-data.html">Talk-to-Data</a>
+                <a href="architecture-ai-insights.html">AI Insights</a>
+                <a href="architecture-idp.html">Document AI</a>
+                <a href="index.html">Home</a>
+            </nav>
         </div>
     </footer>
 
-    <script src="script.js"></script>
-
-    <script>
-        // Add animation delays to staggered elements
-        document.querySelectorAll('.challenge-card').forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.1}s`;
-        });
-
-        document.querySelectorAll('.component-card').forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.1}s`;
-        });
-
-        document.querySelectorAll('.flow-step').forEach((step, index) => {
-            step.style.transitionDelay = `${index * 0.05}s`;
-        });
-
-        document.querySelectorAll('.industry-card').forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.1}s`;
-        });
-    </script>
+    <script src="assets/js/site.js" defer></script>
 </body>
 </html>

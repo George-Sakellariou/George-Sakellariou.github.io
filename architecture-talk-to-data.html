@@ -5,786 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Talk-to-Data Platform | Georgios Sakellariou</title>
     <meta name="description" content="Enterprise-grade conversational data platform powered by multi-agent AI orchestration with self-healing queries and unified multi-source integration.">
-
+    <meta name="theme-color" content="#FFFAF3">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Talk-to-Data Platform | Georgios Sakellariou">
+    <meta property="og:description" content="Enterprise-grade conversational data platform powered by multi-agent AI orchestration with self-healing queries and unified multi-source integration.">
+    <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://gsakellariou.dev/architecture-talk-to-data.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* ===================================
-           ARCHITECTURE PAGE STYLES
-           =================================== */
-
-        .arch-page {
-            background: var(--bg-primary);
-            min-height: 100vh;
-        }
-
-        /* Back Button */
-        .back-button {
-            position: fixed;
-            top: 90px;
-            left: var(--spacing-xl);
-            z-index: 100;
-            display: inline-flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            padding: var(--spacing-sm) var(--spacing-md);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all var(--transition-base);
-            backdrop-filter: blur(20px);
-        }
-
-        .back-button:hover {
-            border-color: var(--accent-primary);
-            color: var(--text-primary);
-            transform: translateX(-4px);
-        }
-
-        .back-button::before {
-            content: '←';
-            font-size: 1.25rem;
-            transition: transform var(--transition-base);
-        }
-
-        .back-button:hover::before {
-            transform: translateX(-2px);
-        }
-
-        /* Hero Section */
-        .arch-hero {
-            padding: calc(var(--spacing-3xl) + 80px) var(--spacing-xl) var(--spacing-3xl);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .arch-hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .arch-hero-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-        }
-
-        .arch-hero h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: var(--spacing-md);
-            line-height: 1.2;
-        }
-
-        .arch-hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-lg);
-            font-weight: 500;
-        }
-
-        .arch-hero .description {
-            font-size: 1.125rem;
-            color: var(--text-tertiary);
-            line-height: 1.8;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        /* Challenge Section */
-        .challenge-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .challenge-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .challenge-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-        }
-
-        .challenge-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-lg);
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .challenge-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
-            transform: scaleY(0);
-            transition: transform var(--transition-base);
-        }
-
-        .challenge-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-        }
-
-        .challenge-card:hover::before {
-            transform: scaleY(1);
-        }
-
-        .challenge-icon {
-            width: 48px;
-            height: 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(139, 92, 246, 0.1);
-            border-radius: 8px;
-            font-size: 1.5rem;
-            margin-bottom: var(--spacing-md);
-        }
-
-        .challenge-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        /* Diagram Section */
-        .diagram-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .diagram-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .diagram-container {
-            margin-top: var(--spacing-xl);
-            background: var(--bg-elevated);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            overflow-x: auto;
-        }
-
-        .diagram-flow {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-lg);
-            min-width: 600px;
-        }
-
-        .flow-stage {
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        .stage-title {
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-tertiary);
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .flow-components {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: var(--spacing-md);
-        }
-
-        .flow-component {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-md);
-            text-align: center;
-            transition: all var(--transition-base);
-            position: relative;
-        }
-
-        .flow-component:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .flow-component.highlight {
-            background: rgba(139, 92, 246, 0.15);
-            border-color: rgba(139, 92, 246, 0.5);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
-        }
-
-        .flow-component.highlight:hover {
-            background: rgba(139, 92, 246, 0.2);
-        }
-
-        .component-title {
-            font-weight: 600;
-            font-size: 1rem;
-            margin-bottom: var(--spacing-xs);
-            color: var(--text-primary);
-        }
-
-        .component-subtitle {
-            font-size: 0.8125rem;
-            color: var(--text-tertiary);
-        }
-
-        .flow-arrow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-primary);
-            font-size: 1.5rem;
-            margin: var(--spacing-sm) 0;
-        }
-
-        /* Color coding for stages */
-        .stage-datasources .flow-component { border-left: 3px solid #6B7280; }
-        .stage-metadata .flow-component { border-left: 3px solid #0078D4; }
-        .stage-orchestration .flow-component { border-left: 3px solid #8B5CF6; }
-        .stage-healing .flow-component { border-left: 3px solid #10B981; }
-        .stage-viz .flow-component { border-left: 3px solid #F59E0B; }
-        .stage-governance .flow-component { border-left: 3px solid #EF4444; }
-        .stage-ui .flow-component { border-left: 3px solid #00d4ff; }
-
-        /* Multi-agent grid */
-        .agent-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-md);
-        }
-
-        .agent-box {
-            background: rgba(139, 92, 246, 0.1);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 8px;
-            padding: var(--spacing-sm);
-            text-align: center;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        /* Components Grid */
-        .components-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .components-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .components-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: var(--spacing-lg);
-            margin-top: var(--spacing-xl);
-        }
-
-        .component-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-xl);
-            transition: all var(--transition-base);
-            display: flex;
-            flex-direction: column;
-            gap: var(--spacing-md);
-        }
-
-        .component-card:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-        }
-
-        .component-icon {
-            font-size: 2.5rem;
-            line-height: 1;
-        }
-
-        .component-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--spacing-xs);
-        }
-
-        .azure-service {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            background: rgba(0, 120, 212, 0.1);
-            color: #0078D4;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .component-card p {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        /* Data Flow Section */
-        .dataflow-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .dataflow-content {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .flow-timeline {
-            margin-top: var(--spacing-xl);
-            position: relative;
-        }
-
-        .flow-step {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-xl);
-            position: relative;
-        }
-
-        .flow-step::before {
-            content: '';
-            position: absolute;
-            left: 30px;
-            top: 60px;
-            bottom: -40px;
-            width: 2px;
-            background: linear-gradient(to bottom, #8B5CF6, transparent);
-        }
-
-        .flow-step:last-child::before {
-            display: none;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
-            color: var(--bg-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: 700;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
-        }
-
-        .step-content {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: var(--spacing-lg);
-            transition: all var(--transition-base);
-        }
-
-        .step-content:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--border-hover);
-            transform: translateX(8px);
-        }
-
-        .step-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-        }
-
-        .step-agent {
-            display: inline-block;
-            font-size: 0.75rem;
-            padding: 0.25rem 0.75rem;
-            background: rgba(139, 92, 246, 0.1);
-            color: #8B5CF6;
-            border-radius: 50px;
-            font-weight: 600;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .step-description {
-            color: var(--text-secondary);
-            line-height: 1.7;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .step-details {
-            background: var(--bg-elevated);
-            border-radius: 6px;
-            padding: var(--spacing-sm);
-            margin-top: var(--spacing-sm);
-            font-size: 0.875rem;
-        }
-
-        .step-details ul {
-            list-style: none;
-            padding-left: 0;
-            margin: 0;
-        }
-
-        .step-details li {
-            color: var(--text-tertiary);
-            padding: 0.25rem 0;
-            position: relative;
-            padding-left: 1.25rem;
-        }
-
-        .step-details li::before {
-            content: '•';
-            position: absolute;
-            left: 0;
-            color: #8B5CF6;
-        }
-
-        .step-result {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: rgba(0, 255, 136, 0.05);
-            border-left: 3px solid var(--success);
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .step-warning {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: rgba(255, 170, 0, 0.05);
-            border-left: 3px solid var(--warning);
-            border-radius: 4px;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-        }
-
-        .step-code {
-            margin-top: var(--spacing-sm);
-            padding: var(--spacing-sm);
-            background: var(--bg-primary);
-            border-radius: 6px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.8125rem;
-            color: var(--accent-primary);
-            overflow-x: auto;
-        }
-
-        /* Callout Box */
-        .callout-section {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-secondary);
-        }
-
-        .callout-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .callout-box {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .callout-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
-        }
-
-        .callout-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-md);
-            color: var(--text-primary);
-        }
-
-        .callout-text {
-            font-size: 1.125rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-        }
-
-        /* Interactive Demo CTA */
-        .interactive-demo-cta {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-            background: var(--bg-primary);
-        }
-
-        .demo-cta-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .demo-cta-box {
-            background: linear-gradient(135deg, rgba(0, 120, 212, 0.1) 0%, rgba(0, 120, 212, 0.05) 100%);
-            border: 2px solid rgba(0, 120, 212, 0.3);
-            border-radius: 16px;
-            padding: var(--spacing-xl);
-            text-align: center;
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .demo-cta-box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 120, 212, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .demo-cta-box:hover::before {
-            left: 100%;
-        }
-
-        .demo-cta-box:hover {
-            border-color: rgba(0, 120, 212, 0.5);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 40px rgba(0, 120, 212, 0.2);
-        }
-
-        .demo-cta-icon {
-            font-size: 3rem;
-            margin-bottom: var(--spacing-md);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-        }
-
-        .demo-cta-box h3 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-sm);
-            color: var(--text-primary);
-        }
-
-        .demo-cta-box p {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            margin-bottom: var(--spacing-lg);
-            line-height: 1.7;
-        }
-
-        .demo-cta-features {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-lg);
-            margin-bottom: var(--spacing-lg);
-            flex-wrap: wrap;
-        }
-
-        .demo-feature {
-            display: flex;
-            align-items: center;
-            gap: var(--spacing-xs);
-            font-size: 0.875rem;
-            color: var(--text-tertiary);
-        }
-
-        .demo-feature::before {
-            content: '✓';
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 20px;
-            background: rgba(0, 120, 212, 0.2);
-            color: #0078D4;
-            border-radius: 50%;
-            font-weight: 700;
-        }
-
-        /* Footer CTA */
-        .arch-footer {
-            padding: var(--spacing-3xl) var(--spacing-xl);
-        }
-
-        .arch-footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .arch-footer h2 {
-            font-size: 2rem;
-            margin-bottom: var(--spacing-lg);
-        }
-
-        .footer-buttons {
-            display: flex;
-            gap: var(--spacing-md);
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: var(--spacing-xl);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .back-button {
-                left: var(--spacing-md);
-                top: 80px;
-            }
-
-            .arch-hero {
-                padding: calc(var(--spacing-xl) + 80px) var(--spacing-md) var(--spacing-xl);
-            }
-
-            .challenge-section,
-            .diagram-section,
-            .components-section,
-            .dataflow-section,
-            .callout-section,
-            .interactive-demo-cta,
-            .arch-footer {
-                padding: var(--spacing-xl) var(--spacing-md);
-            }
-
-            .demo-cta-features {
-                flex-direction: column;
-                align-items: center;
-                gap: var(--spacing-sm);
-            }
-
-            .demo-cta-box h3 {
-                font-size: 1.5rem;
-            }
-
-            .demo-cta-box p {
-                font-size: 1rem;
-            }
-
-            .challenge-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .components-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .flow-step {
-                grid-template-columns: 50px 1fr;
-                gap: var(--spacing-md);
-            }
-
-            .step-number {
-                width: 50px;
-                height: 50px;
-                font-size: 1.25rem;
-            }
-
-            .flow-step::before {
-                left: 25px;
-            }
-
-            .footer-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-        }
-
-        /* Fade-in animations */
-        .fade-in {
-            opacity: 1;
-            transform: translateY(0);
-            animation: fadeInUp 0.8s ease-out;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/arch.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="arch-page">
-    <div class="cursor-glow"></div>
+<body class="arch-page c-sky">
 
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="nav-content">
-            <a href="index.html" class="nav-logo">George Sakellariou</a>
-            <div class="nav-links">
-                <a href="index.html#work">Architectures</a>
-                <a href="index.html#about">About</a>
-                <a href="index.html#contact">Contact</a>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+        <div class="nav-bar">
+            <a href="index.html" class="brand" aria-label="Georgios Sakellariou, home">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span class="brand-name">Georgios Sakellariou</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="index.html#expertise">Expertise</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#work" class="active">Architectures</a>
+                <a href="index.html#lab">Lab</a>
+                <a href="index.html#principles">Principles</a>
+            </nav>
+            <a href="index.html#contact" class="btn btn-ink btn-sm nav-cta">Let's talk</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
         </div>
-    </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+            <a href="index.html#expertise">Expertise</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#work">Architectures</a>
+            <a href="index.html#lab">Lab</a>
+            <a href="index.html#principles">Principles</a>
+            <a href="index.html#contact" class="btn btn-ink">Let's talk</a>
+        </nav>
+    </header>
 
-    <!-- Back Button -->
-    <a href="index.html#work" class="back-button">Back to Portfolio</a>
+    <main id="main">
 
     <!-- Hero Section -->
     <section class="arch-hero">
-        <div class="arch-hero-content fade-in">
+        <div class="arch-hero-content reveal">
+            <a href="index.html#work" class="back-button">← All architectures</a>
             <h1><span class="gradient-text">Talk-to-Data Platform</span></h1>
             <p class="subtitle">Agentic Natural Language Intelligence with Multi-Source Integration</p>
             <p class="description">
@@ -799,13 +72,13 @@
     <!-- Challenge Section -->
     <section class="challenge-section">
         <div class="challenge-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
                 <p class="section-subtitle">Critical barriers to data democratization</p>
             </div>
 
             <div class="challenge-grid">
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">🚫</div>
                     <p>
                         Business users locked out of data insights - require SQL expertise and data team
@@ -813,7 +86,7 @@
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">🗂️</div>
                     <p>
                         Data scattered across multiple sources (SQL databases, data lakes, APIs, documents)
@@ -821,7 +94,7 @@
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">⚠️</div>
                     <p>
                         Existing NL2SQL tools generate incorrect queries for complex business logic, lack
@@ -829,7 +102,7 @@
                     </p>
                 </div>
 
-                <div class="challenge-card fade-in">
+                <div class="challenge-card reveal">
                     <div class="challenge-icon">🛡️</div>
                     <p>
                         No enterprise governance - query history lost, no audit trails, PII exposure risks,
@@ -843,12 +116,12 @@
     <!-- Diagram Section -->
     <section class="diagram-section">
         <div class="diagram-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
                 <p class="section-subtitle">Multi-agent orchestration with self-healing capabilities</p>
             </div>
 
-            <div class="diagram-container fade-in">
+            <div class="diagram-container reveal">
                 <div class="diagram-flow">
                     <!-- Stage 1: Data Sources -->
                     <div class="flow-stage stage-datasources">
@@ -1011,13 +284,13 @@
     <!-- Components Section -->
     <section class="components-section">
         <div class="components-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
                 <p class="section-subtitle">Multi-agent architecture building blocks</p>
             </div>
 
             <div class="components-grid">
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">📚</div>
                     <h3>Intelligent Data Catalog</h3>
                     <div class="azure-service">Azure Purview + SQL Server 2025</div>
@@ -1028,7 +301,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🧠</div>
                     <h3>Orchestration Agent</h3>
                     <div class="azure-service">Azure OpenAI</div>
@@ -1039,7 +312,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🗺️</div>
                     <h3>Schema Intelligence Agent</h3>
                     <div class="azure-service">Azure OpenAI</div>
@@ -1050,7 +323,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🔧</div>
                     <h3>SQL Generation Agent</h3>
                     <div class="azure-service">Azure OpenAI + SQL Server 2025</div>
@@ -1061,7 +334,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">✓</div>
                     <h3>Validation & Quality Agent</h3>
                     <div class="azure-service">Azure OpenAI + Rules Engine</div>
@@ -1072,7 +345,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🔄</div>
                     <h3>Error Recovery Agent</h3>
                     <div class="azure-service">AutoGen Multi-Agent Framework</div>
@@ -1083,7 +356,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">🛡️</div>
                     <h3>Security & Audit Agent</h3>
                     <div class="azure-service">Azure AD + Purview DLP</div>
@@ -1094,7 +367,7 @@
                     </p>
                 </div>
 
-                <div class="component-card fade-in">
+                <div class="component-card reveal">
                     <div class="component-icon">📊</div>
                     <h3>Auto-Visualization Agent</h3>
                     <div class="azure-service">Azure OpenAI + Power BI</div>
@@ -1111,14 +384,14 @@
     <!-- Data Flow Section -->
     <section class="dataflow-section">
         <div class="dataflow-content">
-            <div class="section-header fade-in">
+            <div class="section-header reveal">
                 <h2 class="section-title">Data Flow: <span class="gradient-text">Question to Insight</span></h2>
                 <p class="section-subtitle">Multi-agent collaboration in action</p>
             </div>
 
             <div class="flow-timeline">
                 <!-- Step 1 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <div class="step-title">User Query Received</div>
@@ -1132,7 +405,7 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">2</div>
                     <div class="step-content">
                         <div class="step-agent">Master Coordinator Agent</div>
@@ -1151,7 +424,7 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <div class="step-agent">Schema Intelligence Agent</div>
@@ -1172,7 +445,7 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">4</div>
                     <div class="step-content">
                         <div class="step-agent">Query Builder Agent</div>
@@ -1192,7 +465,7 @@
                 </div>
 
                 <!-- Step 5 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">5</div>
                     <div class="step-content">
                         <div class="step-agent">Validation Agent</div>
@@ -1213,7 +486,7 @@
                 </div>
 
                 <!-- Step 6 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">6</div>
                     <div class="step-content">
                         <div class="step-title">Query Execution</div>
@@ -1225,7 +498,7 @@
                 </div>
 
                 <!-- Step 7 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">7</div>
                     <div class="step-content">
                         <div class="step-agent">Validation Agent</div>
@@ -1240,7 +513,7 @@
                 </div>
 
                 <!-- Step 8 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">8</div>
                     <div class="step-content">
                         <div class="step-agent">Visualization Agent</div>
@@ -1259,7 +532,7 @@
                 </div>
 
                 <!-- Step 9 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">9</div>
                     <div class="step-content">
                         <div class="step-agent">Error Recovery Agent (Background)</div>
@@ -1275,7 +548,7 @@
                 </div>
 
                 <!-- Step 10 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">10</div>
                     <div class="step-content">
                         <div class="step-agent">Governance Agent</div>
@@ -1296,7 +569,7 @@
                 </div>
 
                 <!-- Step 11 -->
-                <div class="flow-step fade-in">
+                <div class="flow-step reveal">
                     <div class="step-number">11</div>
                     <div class="step-content">
                         <div class="step-title">Interactive Visualization Delivered</div>
@@ -1318,7 +591,7 @@
     <!-- Callout Section -->
     <section class="callout-section">
         <div class="callout-content">
-            <div class="callout-box fade-in">
+            <div class="callout-box reveal">
                 <h3 class="callout-title">What Makes This Different?</h3>
                 <p class="callout-text">
                     Unlike traditional NL2SQL tools that rely on a single LLM and often fail on complex queries,
@@ -1333,8 +606,8 @@
 
     <!-- Interactive Demo CTA -->
     <section class="interactive-demo-cta">
-        <div class="demo-cta-content fade-in">
-            <a href="interactive-talk-to-data-demo/index.html" style="text-decoration: none;">
+        <div class="demo-cta-content reveal">
+            <a href="interactive-talk-to-data-demo/index.html">
                 <div class="demo-cta-box">
                     <div class="demo-cta-icon">🎮</div>
                     <h3><span class="gradient-text">Experience Multi-Agent Orchestration</span></h3>
@@ -1358,47 +631,32 @@
 
     <!-- Footer CTA -->
     <section class="arch-footer">
-        <div class="arch-footer-content fade-in">
+        <div class="arch-footer-content reveal">
             <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
-            <p class="section-subtitle" style="margin-bottom: 0;">
-                Explore the implementation details on GitHub or get in touch to discuss enterprise deployment.
-            </p>
+            <p class="section-subtitle">Happy to walk through the trade-offs, or how this would fit your data, stack and compliance needs.</p>
 
             <div class="footer-buttons">
-                <a href="https://github.com/George-Sakellariou" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                    </svg>
-                    View GitHub Repository
-                </a>
-                <a href="index.html#contact" class="btn btn-secondary">Get in Touch</a>
+                <a href="index.html#contact" class="btn btn-primary">Get in touch</a>
+                <a href="index.html#work" class="btn btn-secondary">All architectures</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+        </main>
+
     <footer class="footer">
-        <div class="footer-content">
-            <p>&copy; 2024 Georgios Sakellariou</p>
-            <p>AI & Cloud Solutions Architecture</p>
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Georgios Sakellariou</p>
+            <nav aria-label="Footer">
+                <a href="architecture-rag.html">RAG</a>
+                <a href="architecture-talk-to-data.html">Talk-to-Data</a>
+                <a href="architecture-ai-insights.html">AI Insights</a>
+                <a href="architecture-idp.html">Document AI</a>
+                <a href="index.html">Home</a>
+            </nav>
         </div>
     </footer>
 
-    <script src="script.js"></script>
-
-    <script>
-        // Add animation delays to staggered elements
-        document.querySelectorAll('.challenge-card').forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.1}s`;
-        });
-
-        document.querySelectorAll('.component-card').forEach((card, index) => {
-            card.style.transitionDelay = `${index * 0.1}s`;
-        });
-
-        document.querySelectorAll('.flow-step').forEach((step, index) => {
-            step.style.transitionDelay = `${index * 0.05}s`;
-        });
-    </script>
+    <script src="assets/js/site.js" defer></script>
 </body>
 </html>

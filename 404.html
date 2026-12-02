@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found · Georgios Sakellariou</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <style>
+        .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 24px; }
+        .nf-code { font-family: var(--font-display); font-weight: 800; font-size: clamp(6rem, 22vw, 12rem); line-height: .9; letter-spacing: -.06em; }
+        .nf h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: 18px 0 12px; }
+        .nf p { color: var(--ink-2); max-width: 460px; margin: 0 auto 28px; }
+        .nf-trace { display: inline-block; text-align: left; margin-bottom: 28px; padding: 14px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-md); font-family: var(--font-mono); font-size: .82rem; }
+        .nf-trace span { display: block; padding: 3px 0; }
+        .nf-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    </style>
+</head>
+<body>
+    <main class="nf hero">
+        <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="grid-overlay"></span></div>
+        <div>
+            <div class="nf-code grad">404</div>
+            <h1>This page isn't in the index.</h1>
+            <p>Retrieval came back empty, and following my own rule (no citation, no answer) I won't make one up.</p>
+            <div class="nf-trace" aria-hidden="true">
+                <span><span class="tag tag-mcp" style="display:inline-flex;width:56px;margin-right:10px">mcp</span>site.get_page(path) <em style="color:var(--ink-3);font-style:normal">→ not found</em></span>
+                <span><span class="tag tag-guard" style="display:inline-flex;width:56px;margin-right:10px">guard</span>hallucination blocked <em style="color:var(--ink-3);font-style:normal">→ ok</em></span>
+            </div>
+            <div class="nf-actions">
+                <a href="/" class="btn btn-grad">Back to home</a>
+                <a href="/#work" class="btn btn-ghost">See the architectures</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
