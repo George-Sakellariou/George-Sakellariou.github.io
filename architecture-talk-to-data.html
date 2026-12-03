@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Talk-to-Data Platform | Georgios Sakellariou</title>
-    <meta name="description" content="Enterprise-grade conversational data platform powered by multi-agent AI orchestration with self-healing queries and unified multi-source integration.">
+    <title>Governed Talk-to-Data | Georgios Sakellariou</title>
+    <meta name="description" content="Reference architecture for natural-language analytics on a governed semantic layer, with a deterministic SQL gate, row-level security and lineage behind every number.">
     <meta name="theme-color" content="#FFFAF3">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Talk-to-Data Platform | Georgios Sakellariou">
-    <meta property="og:description" content="Enterprise-grade conversational data platform powered by multi-agent AI orchestration with self-healing queries and unified multi-source integration.">
+    <meta property="og:url" content="https://gsakellariou.dev/architecture-talk-to-data.html">
+    <meta property="og:title" content="Governed Talk-to-Data | Georgios Sakellariou">
+    <meta property="og:description" content="Reference architecture for natural-language analytics on a governed semantic layer, with a deterministic SQL gate, row-level security and lineage behind every number.">
     <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://gsakellariou.dev/architecture-talk-to-data.html">
@@ -54,225 +55,153 @@
 
     <main id="main">
 
-    <!-- Hero Section -->
     <section class="arch-hero">
         <div class="arch-hero-content reveal">
             <a href="index.html#work" class="back-button">← All architectures</a>
-            <h1><span class="gradient-text">Talk-to-Data Platform</span></h1>
-            <p class="subtitle">Agentic Natural Language Intelligence with Multi-Source Integration</p>
-            <p class="description">
-                An enterprise-grade conversational data platform powered by multi-agent AI orchestration that
-                transforms natural language questions into actionable insights across SQL, NoSQL, and unstructured
-                data sources. Features intelligent query routing, autonomous data validation, semantic schema
-                understanding, and self-healing query correction with built-in governance and audit trails.
-            </p>
+            <p class="eyebrow"><span class="eyebrow-num">03</span>Reference architecture</p>
+            <h1>Governed <span class="gradient-text">Talk-to-Data</span></h1>
+            <p class="subtitle">Natural-language analytics with numbers finance can sign off</p>
+            <p class="description">Business users ask questions in plain language and get correct numbers, with the query and lineage behind them. Instead of letting a model guess joins over raw tables, one analytics agent works through a governed semantic layer, every generated query passes a deterministic SQL gate, and execution runs under the user's own data permissions.</p>
+            <ul class="chips hero-tags"><li>dbt MetricFlow</li><li>Microsoft Fabric</li><li>Databricks</li><li>sqlglot</li><li>MCP tools</li><li>Row-level security</li></ul>
         </div>
     </section>
 
-    <!-- Challenge Section -->
     <section class="challenge-section">
         <div class="challenge-content">
             <div class="section-header reveal">
                 <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
-                <p class="section-subtitle">Critical barriers to data democratization</p>
+                <p class="section-subtitle">Why text-to-SQL over raw tables fails in the enterprise</p>
             </div>
 
             <div class="challenge-grid">
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🚫</div>
-                    <p>
-                        Business users locked out of data insights - require SQL expertise and data team
-                        bottlenecks delay critical decisions.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🧮</div>
+                    <p>Models writing SQL over hundreds of raw tables pick the wrong joins and definitions, so two people asking for “revenue” get two different numbers.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🗂️</div>
-                    <p>
-                        Data scattered across multiple sources (SQL databases, data lakes, APIs, documents)
-                        with no unified query interface.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🛑</div>
+                    <p>Generated SQL can be destructive, expensive or leak data when it runs through a powerful service account.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">⚠️</div>
-                    <p>
-                        Existing NL2SQL tools generate incorrect queries for complex business logic, lack
-                        context awareness, and produce unreliable results.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🧾</div>
+                    <p>Answers without the query, definitions and sources behind them cannot be trusted or audited by finance and risk teams.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🛡️</div>
-                    <p>
-                        No enterprise governance - query history lost, no audit trails, PII exposure risks,
-                        and zero compliance controls.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🐢</div>
+                    <p>Every new question becomes a ticket for the BI team, and dashboards never keep up with ad-hoc questions.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Diagram Section -->
     <section class="diagram-section">
         <div class="diagram-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
-                <p class="section-subtitle">Multi-agent orchestration with self-healing capabilities</p>
+                <p class="section-subtitle">One agent, a governed semantic layer and deterministic checks</p>
             </div>
 
             <div class="diagram-container reveal">
                 <div class="diagram-flow">
-                    <!-- Stage 1: Data Sources -->
-                    <div class="flow-stage stage-datasources">
-                        <div class="stage-title">💾 Data Source Layer</div>
+                    <div class="flow-stage stage-sky">
+                        <div class="stage-title">💬 Conversation</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Azure SQL DB</div>
-                                <div class="component-subtitle">Production Data</div>
+                                <div class="component-title">Chat &amp; copilot UI</div>
+                                <div class="component-subtitle">Teams · web · inside Power BI</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Cosmos DB</div>
-                                <div class="component-subtitle">NoSQL</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">Blob Storage</div>
-                                <div class="component-subtitle">Documents</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">External APIs</div>
-                                <div class="component-subtitle">SaaS</div>
+                                <div class="component-title">Clarification</div>
+                                <div class="component-subtitle">asks when a question is ambiguous</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 2: Metadata Layer -->
-                    <div class="flow-stage stage-metadata">
-                        <div class="stage-title">📚 Unified Metadata Layer</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-violet">
+                        <div class="stage-title">🧠 Analytics agent</div>
                         <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">Azure Purview</div>
-                                <div class="component-subtitle">Data Catalog & Lineage</div>
+                            <div class="flow-component highlight">
+                                <div class="component-title">Analytics agent</div>
+                                <div class="component-subtitle">one agent · tools over MCP</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Business Glossary</div>
-                                <div class="component-subtitle">NL → Technical Mapping</div>
+                                <div class="component-title">Metric search</div>
+                                <div class="component-subtitle">semantic search over definitions and glossary</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Query strategy</div>
+                                <div class="component-subtitle">metric query first, SQL only as a fallback</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 3: Agentic Orchestration -->
-                    <div class="flow-stage stage-orchestration">
-                        <div class="stage-title">🧠 Agentic Orchestration Layer</div>
-                        <div class="flow-component highlight">
-                            <div class="component-title">Master Coordinator Agent</div>
-                            <div class="component-subtitle">GPT-5 • Query Understanding & Routing</div>
-                        </div>
-                        <div class="agent-grid">
-                            <div class="agent-box">
-                                <strong>Schema Agent</strong><br>GPT-4.5
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-mint">
+                        <div class="stage-title">📐 Semantic layer</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Governed metrics</div>
+                                <div class="component-subtitle">dbt MetricFlow · Fabric semantic models</div>
                             </div>
-                            <div class="agent-box">
-                                <strong>Query Builder</strong><br>GPT-5
+                            <div class="flow-component">
+                                <div class="component-title">Business glossary</div>
+                                <div class="component-subtitle">synonyms · owners · versions</div>
                             </div>
-                            <div class="agent-box">
-                                <strong>Data Validator</strong><br>GPT-4.1
-                            </div>
-                            <div class="agent-box">
-                                <strong>Governance Agent</strong><br>GPT-4
+                            <div class="flow-component">
+                                <div class="component-title">Join paths</div>
+                                <div class="component-subtitle">defined once by data owners</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 4: Query Engine -->
-                    <div class="flow-stage stage-metadata">
-                        <div class="stage-title">⚙️ Intelligent Query Engine</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-pink">
+                        <div class="stage-title">🛡️ SQL gate</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">SQL Server 2025</div>
-                                <div class="component-subtitle">Semantic Layer + AI Functions</div>
+                                <div class="component-title">Static analysis</div>
+                                <div class="component-subtitle">sqlglot · one read-only statement · allow-listed objects</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Query Decomposition</div>
-                                <div class="component-subtitle">Multi-Step Execution</div>
+                                <div class="component-title">Cost guard</div>
+                                <div class="component-subtitle">EXPLAIN · row limits · timeouts</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Identity</div>
+                                <div class="component-subtitle">runs as the user · row-level security</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 5: Self-Healing -->
-                    <div class="flow-stage stage-healing">
-                        <div class="stage-title">🔄 Self-Healing & Validation</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-orange">
+                        <div class="stage-title">🗄️ Data platform</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Query Validation</div>
-                                <div class="component-subtitle">Syntax & Semantic Checks</div>
+                                <div class="component-title">Warehouse / lakehouse</div>
+                                <div class="component-subtitle">Fabric · Databricks · Snowflake · SQL Server</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Error Recovery Agent</div>
-                                <div class="component-subtitle">Automatic Correction</div>
+                                <div class="component-title">Read replicas</div>
+                                <div class="component-subtitle">no load on transactional systems</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 6: Visualization -->
-                    <div class="flow-stage stage-viz">
-                        <div class="stage-title">📊 Visualization Engine</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-gold">
+                        <div class="stage-title">📊 Answer &amp; assurance</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Visualization Agent</div>
-                                <div class="component-subtitle">GPT-5 • Auto Chart Selection</div>
+                                <div class="component-title">Result checks</div>
+                                <div class="component-subtitle">totals reconcile · sanity bounds</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Power BI</div>
-                                <div class="component-subtitle">Interactive Dashboards</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 7: Governance -->
-                    <div class="flow-stage stage-governance">
-                        <div class="stage-title">🛡️ Enterprise Governance & Security</div>
-                        <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">PII Detection</div>
-                                <div class="component-subtitle">Auto-Masking</div>
+                                <div class="component-title">Charts &amp; narrative</div>
+                                <div class="component-subtitle">chart type chosen from the result shape</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Audit Trail</div>
-                                <div class="component-subtitle">Complete History</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">RLS Enforcement</div>
-                                <div class="component-subtitle">Row-Level Security</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 8: API/UI -->
-                    <div class="flow-stage stage-ui">
-                        <div class="stage-title">💬 API & User Interface</div>
-                        <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">FastAPI Backend</div>
-                                <div class="component-subtitle">WebSocket + REST</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">React Frontend</div>
-                                <div class="component-subtitle">Conversational UI</div>
+                                <div class="component-title">Lineage &amp; audit</div>
+                                <div class="component-subtitle">query · metric versions · sources</div>
                             </div>
                         </div>
                     </div>
@@ -281,355 +210,256 @@
         </div>
     </section>
 
-    <!-- Components Section -->
     <section class="components-section">
         <div class="components-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
-                <p class="section-subtitle">Multi-agent architecture building blocks</p>
+                <p class="section-subtitle">The building blocks, and the technology behind each</p>
             </div>
 
             <div class="components-grid">
                 <div class="component-card reveal">
-                    <div class="component-icon">📚</div>
-                    <h3>Intelligent Data Catalog</h3>
-                    <div class="azure-service">Azure Purview + SQL Server 2025</div>
-                    <p>
-                        Automated schema discovery with natural language business glossary mapping. Tracks data
-                        lineage, classifies sensitive data (PII), and maintains real-time metadata synchronization
-                        across all sources.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🧠</div>
+                    <h3>Analytics agent</h3>
+                    <div class="azure-service">Agent SDK · MCP tools</div>
+                    <p>One agent with a small toolset (search metrics, query a metric, run SQL, render a chart) replaces a fragile chain of specialised agents. Fewer hand-offs and simpler evals.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🧠</div>
-                    <h3>Orchestration Agent</h3>
-                    <div class="azure-service">Azure OpenAI</div>
-                    <p>
-                        Central intelligence that interprets user intent, decomposes complex questions into
-                        sub-tasks, routes work to specialized agents, and synthesizes final responses. Maintains
-                        conversation context across multi-turn dialogues.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">📐</div>
+                    <h3>Semantic layer</h3>
+                    <div class="azure-service">dbt MetricFlow · Fabric · Cube</div>
+                    <p>Metrics, dimensions and join paths are defined once by data owners. The agent asks for “net revenue by region” instead of inventing SQL for it.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🗺️</div>
-                    <h3>Schema Intelligence Agent</h3>
-                    <div class="azure-service">Azure OpenAI</div>
-                    <p>
-                        Semantic understanding of database schemas through business glossary and metadata. Maps
-                        natural language concepts to technical columns, understands relationships and joins, and
-                        maintains context-aware schema embeddings.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🛡️</div>
+                    <h3>SQL gate</h3>
+                    <div class="azure-service">sqlglot · EXPLAIN</div>
+                    <p>Every query is parsed before it runs: a single read-only statement, allow-listed schemas only, an enforced row limit and a cost ceiling. Anything else is rejected with a reason the agent can act on.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🔧</div>
-                    <h3>SQL Generation Agent</h3>
-                    <div class="azure-service">Azure OpenAI + SQL Server 2025</div>
-                    <p>
-                        Advanced NL2SQL with multi-step query decomposition. Leverages SQL Server 2025's native
-                        semantic search and AI functions for context-aware query generation. Handles complex
-                        aggregations, subqueries, and cross-database joins.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🔐</div>
+                    <h3>Data access</h3>
+                    <div class="azure-service">Row-level security · Entra ID</div>
+                    <p>Queries run under the user's identity, so the warehouse's row- and column-level security applies automatically. No over-privileged service account.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">✓</div>
-                    <h3>Validation & Quality Agent</h3>
-                    <div class="azure-service">Azure OpenAI + Rules Engine</div>
-                    <p>
-                        Real-time query validation with syntax checking, semantic correctness verification, and
-                        performance prediction. Detects potential data quality issues, validates results against
-                        expected patterns, and flags anomalies.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">✅</div>
+                    <h3>Result validation</h3>
+                    <div class="azure-service">Deterministic checks</div>
+                    <p>Totals are reconciled against the metric layer, empty and outlier results are flagged, and growth rates and shares are calculated in code, never by the model.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🔄</div>
-                    <h3>Error Recovery Agent</h3>
-                    <div class="azure-service">AutoGen Multi-Agent Framework</div>
-                    <p>
-                        Autonomous error detection and correction system. Analyzes failed queries, generates
-                        alternative approaches, learns from successful corrections, and maintains feedback loops.
-                        Continuously improves accuracy through reinforcement learning.
-                    </p>
-                </div>
-
-                <div class="component-card reveal">
-                    <div class="component-icon">🛡️</div>
-                    <h3>Security & Audit Agent</h3>
-                    <div class="azure-service">Azure AD + Purview DLP</div>
-                    <p>
-                        Enterprise-grade security with automatic PII detection and masking, row-level security
-                        enforcement, column-level permissions, and approval workflows for sensitive queries. Complete
-                        audit trail with user attribution and compliance reporting.
-                    </p>
-                </div>
-
-                <div class="component-card reveal">
-                    <div class="component-icon">📊</div>
-                    <h3>Auto-Visualization Agent</h3>
-                    <div class="azure-service">Azure OpenAI + Power BI</div>
-                    <p>
-                        Intelligent chart selection based on data characteristics and user intent. Automatically
-                        generates dashboards, detects visualization opportunities, and exports to multiple formats.
-                        Learns user preferences for consistent styling.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🧾</div>
+                    <h3>Lineage &amp; evals</h3>
+                    <div class="azure-service">Purview · Unity Catalog · golden questions</div>
+                    <p>Each answer stores its query, metric versions and sources. A set of business questions with known answers runs on every change.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Data Flow Section -->
     <section class="dataflow-section">
         <div class="dataflow-content">
             <div class="section-header reveal">
-                <h2 class="section-title">Data Flow: <span class="gradient-text">Question to Insight</span></h2>
-                <p class="section-subtitle">Multi-agent collaboration in action</p>
+                <h2 class="section-title">Question to <span class="gradient-text">Trusted Number</span></h2>
+                <p class="section-subtitle">A finance analyst asks a comparative question</p>
             </div>
 
             <div class="flow-timeline">
-                <!-- Step 1 -->
                 <div class="flow-step reveal">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <div class="step-title">User Query Received</div>
-                        <div class="step-description">
-                            Business user submits complex question through conversational interface.
-                        </div>
-                        <div class="step-code">
-                            "Show me revenue trends by region for products launched in the last quarter, excluding returns"
-                        </div>
+                        <div class="step-title">Question &amp; identity</div>
+                        <div class="step-description">The question arrives with the analyst's identity, which later decides which rows the warehouse returns.</div>
+                        <div class="step-example">“What was net revenue by region last quarter, and which region grew fastest?”</div>
                     </div>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="flow-step reveal">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <div class="step-agent">Master Coordinator Agent</div>
-                        <div class="step-title">Intent Analysis & Agent Routing</div>
-                        <div class="step-description">
-                            Master Coordinator analyzes query complexity and distributes work to specialized agents.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>Identifies: Time-series + Geographic + Product filtering + Exclusion logic</li>
-                                <li>Complexity: High (requires multi-step decomposition)</li>
-                                <li>Agent Routing: Schema → Query Builder → Validator</li>
-                            </ul>
-                        </div>
+                        <div class="step-title">Metric search</div>
+                        <div class="step-description">The agent searches the semantic layer and finds the governed metric and dimensions, with owners and versions.</div>
+                        <div class="step-badge">net_revenue v3 · owner: Finance</div>
+                        <div class="step-badge">dims: region · fiscal_quarter</div>
                     </div>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="flow-step reveal">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <div class="step-agent">Schema Intelligence Agent</div>
-                        <div class="step-title">Semantic Schema Mapping</div>
-                        <div class="step-description">
-                            Maps natural language to database objects using Azure Purview metadata.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>"revenue" → [Sales].[TotalAmount]</li>
-                                <li>"region" → [Geography].[RegionName] (via JOIN)</li>
-                                <li>"products launched" → [Products].[LaunchDate] + FILTER</li>
-                                <li>"excluding returns" → WHERE [Sales].[Type] != 'Return'</li>
-                            </ul>
-                        </div>
-                        <div class="step-result">✓ Complete semantic schema understanding achieved</div>
+                        <div class="step-title">Resolve assumptions</div>
+                        <div class="step-description">“Last quarter” is resolved through the fiscal calendar and stated back as an explicit assumption, not silently guessed.</div>
+                        <div class="step-result">last quarter = FY26 Q3 · compared with Q2</div>
                     </div>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="flow-step reveal">
                     <div class="step-number">4</div>
                     <div class="step-content">
-                        <div class="step-agent">Query Builder Agent</div>
-                        <div class="step-title">Multi-Step Query Decomposition</div>
-                        <div class="step-description">
-                            Breaks complex question into executable sub-queries using SQL Server 2025 semantic layer.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>Step 1: Identify products launched in last 90 days</li>
-                                <li>Step 2: Calculate revenue by region (excluding returns)</li>
-                                <li>Step 3: Generate time-series aggregation</li>
-                                <li>Step 4: Final JOIN and aggregation</li>
-                            </ul>
-                        </div>
+                        <div class="step-title">Metric query</div>
+                        <div class="step-description">The agent calls the metric tool. The semantic layer compiles SQL from governed definitions and join paths.</div>
+                        <pre class="step-code"><code>query_metric(
+  metric="net_revenue",
+  group_by=["region"],
+  periods=["FY26-Q2", "FY26-Q3"])</code></pre>
                     </div>
                 </div>
 
-                <!-- Step 5 -->
                 <div class="flow-step reveal">
                     <div class="step-number">5</div>
                     <div class="step-content">
-                        <div class="step-agent">Validation Agent</div>
-                        <div class="step-title">Pre-Execution Validation</div>
-                        <div class="step-description">
-                            Performs comprehensive checks before query execution.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>SQL Syntax: ✓ Valid</li>
-                                <li>Semantic Correctness: ✓ Matches intent</li>
-                                <li>Performance Estimate: ~2.3 seconds</li>
-                                <li>Security Check: ✓ User has access</li>
-                            </ul>
-                        </div>
-                        <div class="step-result">✓ Query approved for execution</div>
+                        <div class="step-title">SQL gate</div>
+                        <div class="step-description">The compiled statement is parsed and checked before execution: read-only, allow-listed objects, row limit and estimated cost.</div>
+                        <div class="step-result">1 SELECT · 3 allow-listed tables · LIMIT 1000 · cost ok</div>
                     </div>
                 </div>
 
-                <!-- Step 6 -->
                 <div class="flow-step reveal">
                     <div class="step-number">6</div>
                     <div class="step-content">
-                        <div class="step-title">Query Execution</div>
-                        <div class="step-description">
-                            Execute against production databases with real-time monitoring.
-                        </div>
-                        <div class="step-result">1,247 rows returned in 1.9 seconds</div>
+                        <div class="step-title">Execution as the user</div>
+                        <div class="step-description">The query runs on a read replica under the analyst's identity, so row-level security is enforced by the warehouse itself.</div>
+                        <div class="step-badge">8 rows · 420 ms</div>
                     </div>
                 </div>
 
-                <!-- Step 7 -->
                 <div class="flow-step reveal">
                     <div class="step-number">7</div>
                     <div class="step-content">
-                        <div class="step-agent">Validation Agent</div>
-                        <div class="step-title">Result Quality Check</div>
-                        <div class="step-description">
-                            Post-execution validation to ensure data quality.
-                        </div>
-                        <div class="step-warning">
-                            ⚠️ Anomaly detected: Region "APAC" shows 300% spike (flagged for review)
-                        </div>
+                        <div class="step-title">Result checks</div>
+                        <div class="step-description">The total is reconciled against the published finance figure, and quarter-on-quarter growth is calculated in code.</div>
+                        <div class="step-result">total reconciles (Δ 0.0%) · growth computed deterministically</div>
                     </div>
                 </div>
 
-                <!-- Step 8 -->
                 <div class="flow-step reveal">
                     <div class="step-number">8</div>
                     <div class="step-content">
-                        <div class="step-agent">Visualization Agent</div>
-                        <div class="step-title">Intelligent Chart Selection</div>
-                        <div class="step-description">
-                            Auto-generates appropriate visualizations based on data characteristics.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>Data type: Time-series + Numeric + Categorical</li>
-                                <li>Best fit: Line chart with regional comparison</li>
-                                <li>Secondary: Geographic heat map</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 9 -->
-                <div class="flow-step reveal">
-                    <div class="step-number">9</div>
-                    <div class="step-content">
-                        <div class="step-agent">Error Recovery Agent (Background)</div>
-                        <div class="step-title">Self-Healing Monitoring</div>
-                        <div class="step-description">
-                            Monitors execution - NO errors detected this time.
-                        </div>
-                        <div class="step-result">
-                            ✓ Query success rate: 100%<br>
-                            ✓ Pattern logged for future learning
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 10 -->
-                <div class="flow-step reveal">
-                    <div class="step-number">10</div>
-                    <div class="step-content">
-                        <div class="step-agent">Governance Agent</div>
-                        <div class="step-title">Audit Trail & Compliance</div>
-                        <div class="step-description">
-                            Complete audit record for compliance and security.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>User: jane.doe@company.com</li>
-                                <li>Query Intent: Revenue analysis by region</li>
-                                <li>Data Accessed: Sales, Products, Geography</li>
-                                <li>PII Exposure: None detected</li>
-                                <li>Compliance: ✓ GDPR compliant</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 11 -->
-                <div class="flow-step reveal">
-                    <div class="step-number">11</div>
-                    <div class="step-content">
-                        <div class="step-title">Interactive Visualization Delivered</div>
-                        <div class="step-description">
-                            User receives complete analysis with anomaly alerts and drill-down options.
-                        </div>
-                        <div class="step-result">
-                            ✓ Revenue trends by region visualized<br>
-                            ✓ Anomaly alert provided<br>
-                            ✓ Export options available<br>
-                            ✓ Total time: 2.1 seconds
-                        </div>
+                        <div class="step-title">Answer with lineage</div>
+                        <div class="step-description">The analyst gets a short narrative, a chart, and a “how this was calculated” panel with the metric version, query and sources.</div>
+                        <div class="step-example">“Net revenue was €48.2M in FY26 Q3. Southern Europe grew fastest, up 9.4% on Q2.”</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Callout Section -->
-    <section class="callout-section">
-        <div class="callout-content">
-            <div class="callout-box reveal">
-                <h3 class="callout-title">What Makes This Different?</h3>
-                <p class="callout-text">
-                    Unlike traditional NL2SQL tools that rely on a single LLM and often fail on complex queries,
-                    this platform uses a multi-agent architecture where specialized AI agents collaborate to
-                    understand your question, validate queries before execution, and automatically correct errors.
-                    The result: <strong>95% accuracy on complex business questions</strong> with built-in enterprise
-                    governance that ensures data security, complete audit trails, and regulatory compliance.
-                </p>
+    <section class="decisions-section">
+        <div class="decisions-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Design <span class="gradient-text">Decisions</span></h2>
+                <p class="section-subtitle">What changed compared with multi-agent text-to-SQL</p>
+            </div>
+
+            <div class="decision-grid">
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">01</span>Semantic layer first, SQL second</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Free-form text-to-SQL over raw tables.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Definitions and joins are governed by data owners. The model chooses metrics; it doesn't invent them.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">02</span>One agent with tools</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Ten specialised agents passing messages to each other.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Fewer hand-offs mean lower latency, simpler evals and fewer failure modes. Current models plan well enough on their own.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">03</span>A deterministic SQL gate</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>An LLM “validator agent” reviewing the query.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>A parser gives the same answer every time and cannot be talked out of a rule.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">04</span>Calculations in code</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Letting the model do arithmetic on results.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Totals, growth rates and shares are computed by the engine and reported, never estimated.</span></p>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Demo CTA -->
+    <section class="industry-section">
+        <div class="industry-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Where it <span class="gradient-text">Applies</span></h2>
+                <p class="section-subtitle">Typical deployments</p>
+            </div>
+
+            <div class="industry-grid">
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏦</div>
+                        <div class="industry-name">BANKING &amp; FINANCE</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Revenue, margin and cost questions for finance teams</li>
+                            <li>Branch and segment performance for managers</li>
+                            <li>Regulatory figures with full lineage</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Numbers that match the official reports, with the query behind them.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏛️</div>
+                        <div class="industry-name">PUBLIC SECTOR</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Programme and budget execution questions</li>
+                            <li>Operational KPIs across regions and agencies</li>
+                            <li>Row-level security for each authority</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Self-service analytics without exposing data across bodies.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🛒</div>
+                        <div class="industry-name">RETAIL &amp; DISTRIBUTION</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Sales, stock and margin by product and store</li>
+                            <li>Supplier and promotion performance</li>
+                            <li>Questions in Greek and English</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Ad-hoc answers in seconds instead of a BI ticket.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="interactive-demo-cta">
         <div class="demo-cta-content reveal">
-            <a href="interactive-talk-to-data-demo/index.html">
+            <a href="interactive-talk-to-data-demo/">
                 <div class="demo-cta-box">
-                    <div class="demo-cta-icon">🎮</div>
-                    <h3><span class="gradient-text">Experience Multi-Agent Orchestration</span></h3>
-                    <p>
-                        Watch our intelligent agents collaborate in real-time. See natural language transform into SQL,
-                        observe self-healing in action, and explore autonomous query validation.
-                    </p>
+                    <div class="demo-cta-icon" aria-hidden="true">▶</div>
+                    <h3><span class="gradient-text">Run it in your browser</span></h3>
+                    <p>Ask questions of a simulated warehouse: watch the agent find governed metrics, answer a clarifying question yourself, and see the SQL gate and row-level security do their jobs.</p>
                     <div class="demo-cta-features">
-                        <div class="demo-feature">Agent Collaboration</div>
-                        <div class="demo-feature">Self-Healing Queries</div>
-                        <div class="demo-feature">SQL Generation</div>
-                        <div class="demo-feature">Real-time Metrics</div>
+                        <div class="demo-feature">Semantic layer</div>
+                        <div class="demo-feature">SQL gate</div>
+                        <div class="demo-feature">Clarifying questions</div>
+                        <div class="demo-feature">Row-level security</div>
                     </div>
-                    <div class="btn btn-primary">
-                        Launch Interactive Demo →
-                    </div>
+                    <div class="btn btn-primary">Launch the interactive demo →</div>
                 </div>
             </a>
         </div>
     </section>
 
-    <!-- Footer CTA -->
     <section class="arch-footer">
         <div class="arch-footer-content reveal">
             <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
@@ -642,15 +472,16 @@
         </div>
     </section>
 
-        </main>
+    </main>
 
     <footer class="footer">
         <div class="container footer-inner">
             <p>© <span data-year>2026</span> Georgios Sakellariou</p>
-            <nav aria-label="Footer">
-                <a href="architecture-rag.html">RAG</a>
-                <a href="architecture-talk-to-data.html">Talk-to-Data</a>
-                <a href="architecture-ai-insights.html">AI Insights</a>
+            <nav aria-label="Architectures">
+                <a href="architecture-mcp.html">MCP Platform</a>
+                <a href="architecture-rag.html">Agentic RAG</a>
+                <a href="architecture-talk-to-data.html" aria-current="page">Talk-to-Data</a>
+                <a href="architecture-ai-gateway.html">AI Gateway</a>
                 <a href="architecture-idp.html">Document AI</a>
                 <a href="index.html">Home</a>
             </nav>

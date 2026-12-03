@@ -8,6 +8,7 @@
 .arch-page.c-sky    { --c-2: var(--violet); }
 .arch-page.c-violet { --c-2: var(--pink); }
 .arch-page.c-orange { --c-2: var(--pink); }
+.arch-page.c-pink   { --c-2: var(--violet); }
 
 .arch-page .gradient-text {
     background: linear-gradient(100deg, var(--c-700) 0%, var(--c) 45%, var(--c-2) 100%);
@@ -48,6 +49,15 @@
     margin-bottom: 18px;
 }
 .arch-hero .description { font-size: 1.14rem; color: var(--ink-2); max-width: 760px; }
+.arch-hero .eyebrow { display: flex; width: fit-content; }
+.arch-hero .hero-tags { margin-top: 26px; }
+.component-card p code, .step-description code {
+    font-family: var(--font-mono); font-size: .86em; font-weight: 600;
+    padding: 1px 6px; border-radius: 6px;
+    color: var(--c-700); background: var(--c-50);
+}
+pre.step-code { white-space: pre; }
+.arch-hero .hero-tags li { background: rgba(255, 255, 255, .85); }
 
 .back-button {
     display: inline-flex; align-items: center; gap: 8px;
@@ -63,14 +73,14 @@
 .back-button:hover { transform: translateX(-3px); box-shadow: var(--shadow-md); }
 
 /* ---------- Generic section rhythm ---------- */
-.challenge-section, .diagram-section, .components-section, .dataflow-section,
+.challenge-section, .diagram-section, .components-section, .dataflow-section, .decisions-section,
 .industry-section, .callout-section, .capabilities-section, .interactive-demo-cta, .arch-footer {
     padding: 100px 24px;
 }
 .diagram-section, .dataflow-section { background: var(--bg-tint); }
 .callout-section, .capabilities-section { padding-top: 40px; padding-bottom: 40px; }
 
-.challenge-content, .diagram-content, .components-content, .dataflow-content, .industry-content { max-width: 1200px; margin: 0 auto; }
+.challenge-content, .diagram-content, .components-content, .dataflow-content, .decisions-content, .industry-content { max-width: 1200px; margin: 0 auto; }
 .callout-content, .capabilities-content, .demo-cta-content, .arch-footer-content { max-width: 960px; margin: 0 auto; }
 
 .section-header { text-align: center; max-width: 780px; margin: 0 auto 56px; }
@@ -153,7 +163,13 @@
 }
 @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 3px; } }
 
-/* Stage palette */
+/* Stage palette (generic names first, legacy names kept for older markup) */
+.stage-sky { --s: var(--sky); }
+.stage-violet { --s: var(--violet); }
+.stage-mint { --s: var(--mint); }
+.stage-pink { --s: var(--pink); }
+.stage-orange { --s: var(--orange); }
+.stage-gold { --s: #E0A100; }
 .stage-ingestion, .stage-datasources, .stage-semantic, .stage-ui, .stage-integration { --s: var(--sky); }
 .stage-embedding, .stage-router, .stage-orchestration, .stage-governance { --s: var(--violet); }
 .stage-query, .stage-validation, .stage-healing, .stage-cost { --s: var(--mint); }
@@ -228,6 +244,7 @@
     box-shadow: 0 0 0 6px var(--bg-tint);
 }
 .step-content {
+    min-width: 0;
     padding: 22px 24px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -283,6 +300,29 @@
     background: #FBF8F3; border: 1px dashed var(--line-2);
 }
 .step-cost strong { color: var(--ink); }
+
+/* ---------- Design decisions ---------- */
+.decision-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.decision-card {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 28px 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+}
+.decision-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--c-100); }
+.decision-card h3 { display: flex; align-items: baseline; gap: 12px; font-size: 1.28rem; }
+.decision-num { flex: none; font-family: var(--font-mono); font-size: .78rem; font-weight: 700; color: var(--c-700); }
+.decision-row { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; font-size: .95rem; color: var(--ink-2); }
+.decision-label {
+    justify-self: start;
+    font-family: var(--font-mono); font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    padding: 4px 8px; border-radius: 6px;
+}
+.decision-label.instead { color: var(--ink-3); background: #F2EEE8; }
+.decision-label.because { color: var(--c-700); background: var(--c-50); }
 
 /* ---------- Industries ---------- */
 .industry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
@@ -377,10 +417,16 @@
 .btn-secondary:hover { background: var(--ink); color: #fff; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .decision-grid { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
     .arch-hero { padding: calc(var(--nav-h) + 48px) 18px 64px; }
-    .challenge-section, .diagram-section, .components-section, .dataflow-section,
+    .challenge-section, .diagram-section, .components-section, .dataflow-section, .decisions-section,
     .industry-section, .interactive-demo-cta, .arch-footer { padding: 72px 18px; }
+    .decision-card { padding: 22px; }
+    .decision-row { grid-template-columns: 1fr; gap: 6px; }
     .callout-section, .capabilities-section { padding: 24px 18px; }
     .diagram-container { padding: 18px; border-radius: 24px; }
     .flow-stage { padding: 18px; }

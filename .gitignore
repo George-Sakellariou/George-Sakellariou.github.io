@@ -1,0 +1,7 @@
+# Private documents: the CV carries personal contact details and must never be published
+*CV*.pdf
+*cv*.pdf
+
+# Local tooling output
+.playwright-mcp/
+.DS_Store

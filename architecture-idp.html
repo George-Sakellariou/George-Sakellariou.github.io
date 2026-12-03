@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intelligent Document Processing Platform | Georgios Sakellariou</title>
-    <meta name="description" content="Universal AI-powered document extraction and automation platform with 99%+ accuracy across any industry. Enterprise-grade OCR, validation, and ERP integration.">
+    <title>Intelligent Document Processing | Georgios Sakellariou</title>
+    <meta name="description" content="Reference architecture for multimodal document processing: vision-language extraction with field-level evidence, deterministic validation, targeted human review and idempotent ERP posting.">
     <meta name="theme-color" content="#FFFAF3">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Intelligent Document Processing Platform | Georgios Sakellariou">
-    <meta property="og:description" content="Universal AI-powered document extraction and automation platform with 99%+ accuracy across any industry. Enterprise-grade OCR, validation, and ERP integration.">
+    <meta property="og:url" content="https://gsakellariou.dev/architecture-idp.html">
+    <meta property="og:title" content="Intelligent Document Processing | Georgios Sakellariou">
+    <meta property="og:description" content="Reference architecture for multimodal document processing: vision-language extraction with field-level evidence, deterministic validation, targeted human review and idempotent ERP posting.">
     <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://gsakellariou.dev/architecture-idp.html">
@@ -54,214 +55,165 @@
 
     <main id="main">
 
-    <!-- Hero Section -->
     <section class="arch-hero">
         <div class="arch-hero-content reveal">
             <a href="index.html#work" class="back-button">← All architectures</a>
-            <h1><span class="gradient-text">Intelligent Document Processing</span></h1>
-            <p class="subtitle">Universal AI-Powered Extraction & Automation for Any Industry</p>
-            <p class="description">
-                Transform unstructured documents into actionable business data with 99%+ accuracy.
-                Enterprise-grade document intelligence that processes invoices, contracts, forms,
-                receipts, IDs, medical records, legal documents—any document type from any industry.
-                Built on Azure AI Document Intelligence with advanced validation, human-in-the-loop
-                workflows, and seamless ERP integration. Deploy in hours, not months—no custom
-                development required.
-            </p>
+            <p class="eyebrow"><span class="eyebrow-num">05</span>Reference architecture</p>
+            <h1>Intelligent <span class="gradient-text">Document Processing</span></h1>
+            <p class="subtitle">Multimodal extraction with evidence, validation and targeted human review</p>
+            <p class="description">Documents in, validated data out. Instead of OCR followed by text prompts, a vision-language model reads each page the way a person does and returns typed fields with the exact quote and location as evidence. Deterministic validators decide what goes straight through and what a reviewer needs to see, and approved data is posted to the ERP through its official API.</p>
+            <ul class="chips hero-tags"><li>Vision LLMs</li><li>Document Intelligence</li><li>JSON Schema</li><li>Pydantic</li><li>SAP OData</li><li>Power Automate</li></ul>
         </div>
     </section>
 
-    <!-- Challenge Section -->
     <section class="challenge-section">
         <div class="challenge-content">
             <div class="section-header reveal">
                 <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
-                <p class="section-subtitle">Critical barriers to document automation</p>
+                <p class="section-subtitle">Why OCR-then-prompt pipelines stall at the pilot stage</p>
             </div>
 
             <div class="challenge-grid">
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">📄</div>
-                    <p>
-                        Manual data entry consumes 30-40% of knowledge worker time, creating bottlenecks
-                        that prevent scaling and costing enterprises millions in lost productivity annually.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">📄</div>
+                    <p>Invoices, contracts and forms arrive in every layout, language and quality, from born-digital PDFs to phone photos of stamped paper.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">❌</div>
-                    <p>
-                        Human error rates in manual data entry reach 1-4%, causing costly mistakes in
-                        invoicing, compliance violations, incorrect payments, and requiring expensive rework.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🧩</div>
+                    <p>Plain OCR text loses tables, checkboxes, stamps and handwriting, and the errors only surface later in the ERP.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🗂️</div>
-                    <p>
-                        Documents arrive in countless formats (PDFs, images, scans, handwritten, emails)
-                        with inconsistent layouts—traditional OCR and template-based systems fail immediately.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🎯</div>
+                    <p>Model confidence scores don't reliably show which fields are wrong, so teams either review everything or let errors through.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🔒</div>
-                    <p>
-                        Sensitive data (PII, PHI, financial records) requires strict compliance (GDPR,
-                        HIPAA, SOX), but legacy systems lack proper governance, audit trails, and security controls.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🧾</div>
+                    <p>Auditors need to see where every value came from and who approved it.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Diagram Section -->
     <section class="diagram-section">
         <div class="diagram-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
-                <p class="section-subtitle">7-layer intelligent document processing pipeline</p>
+                <p class="section-subtitle">Intake, multimodal extraction, validation, review and posting</p>
             </div>
 
             <div class="diagram-container reveal">
                 <div class="diagram-flow">
-                    <!-- Stage 1: Document Ingestion -->
-                    <div class="flow-stage stage-ingestion">
-                        <div class="stage-title">📥 Multi-Channel Document Ingestion</div>
+                    <div class="flow-stage stage-sky">
+                        <div class="stage-title">📥 Intake</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Azure Blob Storage</div>
-                                <div class="component-subtitle">Centralized Repository</div>
+                                <div class="component-title">Channels</div>
+                                <div class="component-subtitle">email · portal · scanner · API</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Email Integration</div>
-                                <div class="component-subtitle">Outlook • Gmail • SMTP</div>
+                                <div class="component-title">Pre-processing</div>
+                                <div class="component-subtitle">duplicate hash · split · de-skew</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">API Upload</div>
-                                <div class="component-subtitle">Web Portal • Mobile App</div>
+                                <div class="component-title">Classification</div>
+                                <div class="component-subtitle">document type · language</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 2: Intelligent OCR & Classification -->
-                    <div class="flow-stage stage-ocr">
-                        <div class="stage-title">🔍 AI-Powered OCR & Document Classification</div>
-                        <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">Azure Document Intelligence</div>
-                                <div class="component-subtitle">99%+ OCR Accuracy • 100+ Languages</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">Document Classifier</div>
-                                <div class="component-subtitle">Auto-Type Detection • 20+ Pre-trained Models</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 3: Data Extraction Engine -->
-                    <div class="flow-stage stage-extraction">
-                        <div class="stage-title">⚙️ Multi-Model Extraction Engine</div>
-                        <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">Pre-Built Models</div>
-                                <div class="component-subtitle">Invoices • Receipts • IDs • Tax Forms</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">Custom Neural Models</div>
-                                <div class="component-subtitle">Industry-Specific Documents</div>
-                            </div>
-                            <div class="flow-component highlight">
-                                <div class="component-title">Layout Analysis</div>
-                                <div class="component-subtitle">Tables • Checkboxes • Signatures</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 4: Intelligent Validation -->
-                    <div class="flow-stage stage-validation">
-                        <div class="stage-title">✓ AI-Powered Validation Layer</div>
-                        <div class="flow-components">
-                            <div class="flow-component">
-                                <div class="component-title">GPT-5 Semantic Validation</div>
-                                <div class="component-subtitle">Logic Checks • Cross-Field Validation</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">Confidence Scoring</div>
-                                <div class="component-subtitle">Field-Level Quality Metrics</div>
-                            </div>
-                            <div class="flow-component">
-                                <div class="component-title">Business Rules Engine</div>
-                                <div class="component-subtitle">Custom Validation Logic</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 5: Human-in-the-Loop -->
-                    <div class="flow-stage stage-hitl">
-                        <div class="stage-title">👤 Human-in-the-Loop Workflow</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-orange">
+                        <div class="stage-title">👁️ Multimodal extraction</div>
                         <div class="flow-components">
                             <div class="flow-component highlight">
-                                <div class="component-title">Confidence Threshold Routing</div>
-                                <div class="component-subtitle">< 95% Confidence → Manual Review</div>
+                                <div class="component-title">Vision-language model</div>
+                                <div class="component-subtitle">page images + text layer</div>
                             </div>
-                            <div class="flow-component highlight">
-                                <div class="component-title">Review Dashboard</div>
-                                <div class="component-subtitle">Web Interface • Mobile • Power Apps</div>
+                            <div class="flow-component">
+                                <div class="component-title">Structured output</div>
+                                <div class="component-subtitle">versioned JSON schema per document type</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Evidence</div>
+                                <div class="component-subtitle">quote + page + bounding box per field</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 6: Data Enrichment & Integration -->
-                    <div class="flow-stage stage-integration">
-                        <div class="stage-title">🔗 Enterprise System Integration</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-mint">
+                        <div class="stage-title">✓ Deterministic validation</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">SAP Integration</div>
-                                <div class="component-subtitle">ERP Push</div>
+                                <div class="component-title">Formats &amp; checksums</div>
+                                <div class="component-subtitle">VAT IDs · IBANs · dates</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Dynamics 365</div>
-                                <div class="component-subtitle">CRM Sync</div>
+                                <div class="component-title">Arithmetic</div>
+                                <div class="component-subtitle">lines × prices = totals</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Power Automate</div>
-                                <div class="component-subtitle">Workflow Orchestration</div>
+                                <div class="component-title">Master data</div>
+                                <div class="component-subtitle">supplier · PO · three-way match</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Custom APIs</div>
-                                <div class="component-subtitle">REST/Webhooks</div>
+                                <div class="component-title">Duplicates</div>
+                                <div class="component-subtitle">supplier + number + amount</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 7: Governance & Monitoring -->
-                    <div class="flow-stage stage-governance">
-                        <div class="stage-title">🛡️ Security, Compliance & Audit Trail</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-pink">
+                        <div class="stage-title">👤 Human review</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">PII/PHI Detection</div>
-                                <div class="component-subtitle">Auto-Redaction • Masking</div>
+                                <div class="component-title">Review queue</div>
+                                <div class="component-subtitle">only failing fields · a specific question</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Complete Audit Log</div>
-                                <div class="component-subtitle">Who • What • When • Changes</div>
+                                <div class="component-title">Side-by-side workspace</div>
+                                <div class="component-subtitle">evidence highlighted on the page</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Compliance Reports</div>
-                                <div class="component-subtitle">GDPR • HIPAA • SOX</div>
+                                <div class="component-title">Feedback loop</div>
+                                <div class="component-subtitle">corrections become eval cases</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-violet">
+                        <div class="stage-title">🔗 Posting</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">ERP integration</div>
+                                <div class="component-subtitle">SAP OData / BAPI · official APIs</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Idempotent posting</div>
+                                <div class="component-subtitle">document key · retry-safe</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Notifications</div>
+                                <div class="component-subtitle">Teams · email</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-gold">
+                        <div class="stage-title">🛡️ Governance</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Audit trail</div>
+                                <div class="component-subtitle">value · evidence · approver</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Retention &amp; PII</div>
+                                <div class="component-subtitle">masking · EU data residency</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Quality metrics</div>
+                                <div class="component-subtitle">straight-through rate · field accuracy</div>
                             </div>
                         </div>
                     </div>
@@ -270,501 +222,249 @@
         </div>
     </section>
 
-    <!-- Components Section -->
     <section class="components-section">
         <div class="components-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
-                <p class="section-subtitle">Eight pillars of enterprise document intelligence</p>
+                <p class="section-subtitle">The building blocks, and the technology behind each</p>
             </div>
 
             <div class="components-grid">
                 <div class="component-card reveal">
-                    <div class="component-icon">🔍</div>
-                    <h3>Azure Document Intelligence OCR</h3>
-                    <div class="azure-service">Azure AI Document Intelligence</div>
-                    <p>
-                        Industry-leading OCR with 99%+ accuracy across 100+ languages. Handles
-                        printed text, handwriting, complex layouts, tables, checkboxes, and signatures. Supports
-                        PDFs, images (JPG, PNG, TIFF), scans, and office documents (DOCX, XLSX). Processes 2,000
-                        pages in a single operation with automatic page orientation correction.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">👁️</div>
+                    <h3>Multimodal extraction</h3>
+                    <div class="azure-service">Vision LLM via the AI gateway · Document Intelligence</div>
+                    <p>The model reads page images and the text layer together, so tables, stamps, checkboxes and handwriting survive. A layout model supplies coordinates for the evidence.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🤖</div>
-                    <h3>Pre-Built Document Models</h3>
-                    <div class="azure-service">20+ Pre-trained Models</div>
-                    <p>
-                        Zero-training deployment with models for invoices, receipts, business cards,
-                        IDs (passports, driver licenses), tax forms (W-2, 1099, 1040), health insurance cards,
-                        bank statements, contracts, and mortgage documents. Extracts 50+ field types automatically
-                        with confidence scores per field.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🧾</div>
+                    <h3>Schemas &amp; structured output</h3>
+                    <div class="azure-service">JSON Schema · Pydantic</div>
+                    <p>Each document type has a versioned schema with types, formats and required fields. Output that doesn't validate is retried once, then sent to review.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🧠</div>
-                    <h3>Custom Neural Document Models</h3>
-                    <div class="azure-service">Azure Document Intelligence Custom</div>
-                    <p>
-                        Train custom models for industry-specific documents (legal contracts, medical
-                        records, logistics forms, energy reports) using just 5 sample documents. Neural architecture
-                        adapts to layout variations without rigid templates. Supports overlapping fields, signature
-                        detection, and table cell-level confidence scoring.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">📍</div>
+                    <h3>Field-level evidence</h3>
+                    <div class="azure-service">Quote + bounding box</div>
+                    <p>Every value carries the exact text it came from and where it sits on the page. A value without evidence is treated as missing, never guessed.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🎯</div>
-                    <h3>Intelligent Document Classification</h3>
-                    <div class="azure-service">Azure Custom Classifier</div>
-                    <p>
-                        Automatically identifies document types in mixed batches. Handles multi-document
-                        packets (email with 3 attachments → classifies each separately). Incremental training allows
-                        adding new document classes without retraining entire model. Routes documents to appropriate
-                        extraction pipeline.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">✓</div>
+                    <h3>Validators</h3>
+                    <div class="azure-service">Python rules · master-data lookups</div>
+                    <p>Checksums, arithmetic, three-way matching and duplicate detection decide straight-through processing, not the model's self-reported confidence.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">✓</div>
-                    <h3>AI Semantic Validation</h3>
-                    <div class="azure-service">Azure OpenAI GPT-5</div>
-                    <p>
-                        GPT-5 validates extracted data makes business sense. Detects logic errors
-                        ('invoice total doesn't match line items'), impossible dates ('expiry date before issue date'),
-                        formatting issues. Cross-references fields for consistency. Provides natural language
-                        explanations for flagged items.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">👤</div>
+                    <h3>Review workspace</h3>
+                    <div class="azure-service">Web app · work queue</div>
+                    <p>Reviewers see only the fields that failed, with the evidence highlighted and a specific question, which keeps handling time short and attention focused.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">👤</div>
-                    <h3>Human-in-the-Loop Framework</h3>
-                    <div class="azure-service">Power Apps + Custom Review Portal</div>
-                    <p>
-                        Confidence-based routing: <95% confidence → manual review queue. Web-based
-                        validation interface with side-by-side document view and extracted fields. Mobile app for
-                        approvals. Active learning: corrections improve model accuracy over time. Audit trail of
-                        human reviews.
-                    </p>
-                </div>
-
-                <div class="component-card reveal">
-                    <div class="component-icon">🔗</div>
-                    <h3>Enterprise System Connectors</h3>
-                    <div class="azure-service">Power Automate + Logic Apps</div>
-                    <p>
-                        Pre-built integrations: SAP, Dynamics 365, Salesforce, Oracle, NetSuite,
-                        QuickBooks, Workday. Custom webhooks and REST APIs for proprietary systems. Real-time sync
-                        or batch processing. Error handling with retry logic. Supports bi-directional data flow
-                        for status updates.
-                    </p>
-                </div>
-
-                <div class="component-card reveal">
-                    <div class="component-icon">🛡️</div>
-                    <h3>Compliance & Governance Engine</h3>
-                    <div class="azure-service">Azure Purview + Custom DLP</div>
-                    <p>
-                        Automatic PII/PHI detection with configurable masking rules. Complete audit
-                        trail (document received → extracted → validated → pushed to ERP). Compliance reports for
-                        GDPR, HIPAA, SOX, CCPA. Role-based access control (RBAC). Data retention policies with
-                        auto-deletion after configurable periods.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🔗</div>
+                    <h3>ERP connector</h3>
+                    <div class="azure-service">SAP OData / BAPI · Power Automate</div>
+                    <p>Approved documents are posted through official APIs with an idempotency key, so retries never create duplicates.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Data Flow Section -->
     <section class="dataflow-section">
         <div class="dataflow-content">
             <div class="section-header reveal">
-                <h2 class="section-title">Data Flow: <span class="gradient-text">Document to Enterprise System</span></h2>
-                <p class="section-subtitle">9-step journey from upload to ERP integration</p>
+                <h2 class="section-title">Document to <span class="gradient-text">Posted Record</span></h2>
+                <p class="section-subtitle">A two-page supplier invoice with fourteen lines, arriving by email</p>
             </div>
 
             <div class="flow-timeline">
-                <!-- Step 1 -->
                 <div class="flow-step reveal">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <div class="step-title">Multi-Channel Document Reception</div>
-                        <div class="step-description">
-                            Document arrives via email attachment (sales invoice from vendor to
-                            procurement@company.com), uploaded through web portal, scanned via mobile app, or
-                            bulk imported from shared drive.
-                        </div>
-                        <div class="step-code">Document: 'Vendor_Invoice_2024_Q4.pdf'
-Pages: 3
-Format: PDF (scanned image)</div>
+                        <div class="step-title">Intake</div>
+                        <div class="step-description">The attachment is hashed to catch re-sent files, split into pages and classified.</div>
+                        <div class="step-badge">supplier invoice · Greek · 2 pages · new hash</div>
                     </div>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="flow-step reveal">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <div class="step-title">OCR & Text Extraction</div>
-                        <div class="step-description">
-                            Azure Document Intelligence Read API extracts all text with 99.2% accuracy.
-                            Handles multi-column layouts, detects language (English), preserves table structures,
-                            identifies handwritten signatures and notes.
-                        </div>
-                        <div class="step-result">
-                            ✓ 847 words extracted<br>
-                            ✓ 2 tables detected (line items + totals)<br>
-                            ✓ 1 signature identified<br>
-                            Processing time: 2.3 seconds
-                        </div>
+                        <div class="step-title">Multimodal extraction</div>
+                        <div class="step-description">The vision-language model extracts the header and all 14 lines into the invoice schema, with evidence for every field.</div>
+                        <pre class="step-code"><code>"total": {
+  "value": 18420.50,
+  "evidence": { "quote": "ΣΥΝΟΛΟ 18.420,50 €", "page": 2,
+                "bbox": [412, 688, 540, 704] }
+}</code></pre>
                     </div>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="flow-step reveal">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <div class="step-title">Automated Document Classification</div>
-                        <div class="step-description">
-                            Custom classifier analyzes document structure and content to identify type.
-                        </div>
-                        <div class="step-details">
-                            <ul>
-                                <li>Content analysis: "INVOICE" header detected</li>
-                                <li>Layout pattern: Vendor info top-left, line items table, totals bottom-right</li>
-                                <li>Classification: Invoice (confidence: 98.7%)</li>
-                                <li>Route to: Invoice extraction pipeline</li>
-                            </ul>
-                        </div>
+                        <div class="step-title">Schema validation</div>
+                        <div class="step-description">Types, formats and required fields are checked against the versioned invoice schema.</div>
+                        <div class="step-result">schema valid · 31 fields · all with evidence</div>
                     </div>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="flow-step reveal">
                     <div class="step-number">4</div>
                     <div class="step-content">
-                        <div class="step-title">Intelligent Field Extraction</div>
-                        <div class="step-description">
-                            Pre-built Invoice model extracts 50+ fields using learned document understanding.
-                        </div>
-                        <div class="step-details">
-                            <strong>Key fields extracted:</strong>
-                            <ul>
-                                <li>Invoice Number: INV-2024-09876</li>
-                                <li>Invoice Date: 2024-11-15</li>
-                                <li>Vendor: ACME Supplies Inc.</li>
-                                <li>Vendor Address: 123 Main St, Seattle, WA</li>
-                                <li>Total Amount: $12,847.50</li>
-                                <li>Currency: USD</li>
-                                <li>Due Date: 2024-12-15</li>
-                                <li>Payment Terms: Net 30</li>
-                                <li>Line Items: 12 products (quantities, prices, descriptions)</li>
-                                <li>Tax Amount: $1,047.50</li>
-                            </ul>
-                        </div>
-                        <div class="step-badge">50 fields extracted</div>
-                        <div class="step-badge">96.8% avg confidence</div>
+                        <div class="step-title">Deterministic checks</div>
+                        <div class="step-description">VAT number and IBAN checksums pass and the lines add up to the total, but one line doesn't match the purchase order.</div>
+                        <div class="step-result">VAT ID ✓ · IBAN ✓ · arithmetic ✓ · duplicate check ✓</div>
+                        <div class="step-warning">Line 7: invoiced 120 units, purchase order says 100</div>
                     </div>
                 </div>
 
-                <!-- Step 5 -->
                 <div class="flow-step reveal">
                     <div class="step-number">5</div>
                     <div class="step-content">
-                        <div class="step-title">GPT-5 Semantic Validation</div>
-                        <div class="step-description">
-                            AI validates extracted data for logical consistency and business rules.
-                        </div>
-                        <div class="step-details">
-                            <strong>Validation checks performed:</strong>
-                            <ul>
-                                <li>✓ Invoice date is before due date</li>
-                                <li>✓ Line item subtotals match total amount</li>
-                                <li>✓ Tax calculation correct (8.15% = $1,047.50)</li>
-                                <li>✓ Vendor exists in approved vendor list</li>
-                                <li>⚠️ Warning: Amount exceeds $10,000 threshold → Requires manager approval</li>
-                                <li>✓ No duplicate invoice number in system</li>
-                            </ul>
-                        </div>
-                        <div class="step-result">Validation passed with 1 business rule trigger</div>
+                        <div class="step-title">Targeted review</div>
+                        <div class="step-description">A reviewer sees one field, with the evidence highlighted on the page and a specific question to answer.</div>
+                        <div class="step-example">“Line 7: invoiced 120 units against a PO for 100. Accept the difference, or put the invoice on hold?”</div>
+                        <div class="step-badge">decided in 40 s</div>
                     </div>
                 </div>
 
-                <!-- Step 6 -->
                 <div class="flow-step reveal">
                     <div class="step-number">6</div>
                     <div class="step-content">
-                        <div class="step-title">Human-in-the-Loop Review Triggered</div>
-                        <div class="step-description">
-                            Business rule: invoices >$10,000 require manual approval before processing.
-                        </div>
-                        <div class="step-warning">
-                            <strong>⚠️ Review Required</strong><br>
-                            Reason: Invoice amount ($12,847.50) exceeds auto-approval threshold ($10,000)<br>
-                            Assigned to: Finance Manager (jane.smith@company.com)<br>
-                            Due: 24 hours
-                        </div>
+                        <div class="step-title">ERP posting</div>
+                        <div class="step-description">The approved invoice is posted through the SAP OData API with an idempotency key, and the ERP document number is stored.</div>
+                        <div class="step-result">posted · SAP document 5100004821</div>
                     </div>
                 </div>
 
-                <!-- Step 7 -->
                 <div class="flow-step reveal">
                     <div class="step-number">7</div>
                     <div class="step-content">
-                        <div class="step-title">Manager Review & Approval</div>
-                        <div class="step-description">
-                            Finance manager reviews invoice in web portal, sees extracted data side-by-side
-                            with original document.
-                        </div>
-                        <div class="step-details">
-                            <strong>Review actions:</strong>
-                            <ul>
-                                <li>Verified vendor contract terms: Net 30 ✓</li>
-                                <li>Cross-checked PO number: Matches PO-2024-5432 ✓</li>
-                                <li>Confirmed delivery receipt in system ✓</li>
-                                <li>Approved for payment</li>
-                            </ul>
-                        </div>
-                        <div class="step-result">Review time: 3 minutes</div>
-                        <div class="step-badge">Approved</div>
-                    </div>
-                </div>
-
-                <!-- Step 8 -->
-                <div class="flow-step reveal">
-                    <div class="step-number">8</div>
-                    <div class="step-content">
-                        <div class="step-title">ERP System Integration</div>
-                        <div class="step-description">
-                            Validated data pushed to SAP via Power Automate workflow.
-                        </div>
-                        <div class="step-details">
-                            <strong>ERP integration:</strong>
-                            <ul>
-                                <li>System: SAP S/4HANA</li>
-                                <li>Action: Create invoice record + payment schedule</li>
-                                <li>Document number: 5100123456</li>
-                                <li>GL Account: 2100-Accounts Payable</li>
-                                <li>Cost center: 3000-Operations</li>
-                                <li>Status: Pending payment (due 2024-12-15)</li>
-                            </ul>
-                        </div>
-                        <div class="step-result">✓ Successfully created in SAP in 1.8 seconds</div>
-                    </div>
-                </div>
-
-                <!-- Step 9 -->
-                <div class="flow-step reveal">
-                    <div class="step-number">9</div>
-                    <div class="step-content">
-                        <div class="step-title">Audit Trail & Compliance Logging</div>
-                        <div class="step-description">
-                            Complete processing history recorded for compliance and future reference.
-                        </div>
-                        <div class="step-details">
-                            <strong>Audit log entry:</strong>
-                            <ul>
-                                <li>Document ID: DOC-2024-11-98765</li>
-                                <li>Received: 2024-11-16 08:23:14 UTC</li>
-                                <li>Processed by: IDP Pipeline v4.2</li>
-                                <li>Extracted by: Azure Document Intelligence</li>
-                                <li>Validated by: GPT-5 Semantic Validator</li>
-                                <li>Reviewed by: jane.smith@company.com (2024-11-16 09:15:22 UTC)</li>
-                                <li>Approved: Yes</li>
-                                <li>Pushed to: SAP (2024-11-16 09:18:45 UTC)</li>
-                                <li>Retention: 7 years (per SOX compliance)</li>
-                                <li>PII detected: None</li>
-                            </ul>
-                        </div>
-                        <div class="step-badge">GDPR Compliant</div>
-                        <div class="step-badge">SOX Compliant</div>
+                        <div class="step-title">Audit &amp; learning</div>
+                        <div class="step-description">Values, evidence, the reviewer's decision and the posting are written to the audit trail, and the case is added to the evaluation set.</div>
+                        <div class="step-badge">audit record stored · eval set +1</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Industry Versatility Section -->
+    <section class="decisions-section">
+        <div class="decisions-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Design <span class="gradient-text">Decisions</span></h2>
+                <p class="section-subtitle">What changed compared with OCR-plus-LLM pipelines</p>
+            </div>
+
+            <div class="decision-grid">
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">01</span>Read the page, not just the text</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>OCR followed by a text-only prompt.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Vision-language models keep the layout, tables and handwriting that plain OCR text loses.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">02</span>Evidence or it didn't happen</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Trusting extracted values as they come.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>A quote and a location make every value verifiable by a reviewer or an auditor in seconds.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">03</span>Validators decide, not confidence</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Auto-approving anything above a confidence threshold.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Self-reported confidence is poorly calibrated. Checksums, arithmetic and master data are not.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">04</span>Review fields, not documents</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Sending whole documents to a person.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>A specific question about one field takes seconds; re-checking a whole invoice takes minutes.</span></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section class="industry-section">
         <div class="industry-content">
             <div class="section-header reveal">
-                <h2 class="section-title">One Platform, <span class="gradient-text">Every Industry</span></h2>
-                <p class="section-subtitle">Universal document intelligence that adapts to your domain</p>
+                <h2 class="section-title">Where it <span class="gradient-text">Applies</span></h2>
+                <p class="section-subtitle">Typical deployments</p>
             </div>
 
             <div class="industry-grid">
                 <div class="industry-card reveal">
                     <div class="industry-header">
-                        <div class="industry-icon">💰</div>
-                        <div class="industry-name">FINANCIAL SERVICES</div>
+                        <div class="industry-icon" aria-hidden="true">💰</div>
+                        <div class="industry-name">FINANCE &amp; PROCUREMENT</div>
                     </div>
                     <div class="industry-usecases">
                         <ul>
-                            <li>Loan applications & KYC documents</li>
-                            <li>Bank statements & financial records</li>
-                            <li>Insurance claims & policy forms</li>
-                            <li>Compliance reporting & audit documents</li>
+                            <li>Supplier invoices with three-way matching</li>
+                            <li>Expense receipts and credit notes</li>
+                            <li>Contracts with key-term extraction</li>
                         </ul>
                     </div>
-                    <div class="industry-benefit">
-                        95% faster loan processing, 99.8% accuracy on financial data
-                    </div>
+                    <div class="industry-benefit">Higher straight-through rates without blind automation.</div>
                 </div>
 
                 <div class="industry-card reveal">
                     <div class="industry-header">
-                        <div class="industry-icon">🏥</div>
-                        <div class="industry-name">HEALTHCARE</div>
+                        <div class="industry-icon" aria-hidden="true">🏦</div>
+                        <div class="industry-name">BANKING &amp; INSURANCE</div>
                     </div>
                     <div class="industry-usecases">
                         <ul>
-                            <li>Patient intake forms & medical histories</li>
-                            <li>Insurance claims (UB-04, CMS-1500)</li>
-                            <li>Lab reports & diagnostic results</li>
-                            <li>Prescription processing & medication orders</li>
+                            <li>Loan and KYC document packs</li>
+                            <li>Claims forms and supporting evidence</li>
+                            <li>Bank statements for affordability checks</li>
                         </ul>
                     </div>
-                    <div class="industry-benefit">
-                        HIPAA-compliant automation, 70% reduction in admin time
-                    </div>
+                    <div class="industry-benefit">Faster onboarding with an evidence trail for every value.</div>
                 </div>
 
                 <div class="industry-card reveal">
                     <div class="industry-header">
-                        <div class="industry-icon">⚖️</div>
-                        <div class="industry-name">LEGAL SERVICES</div>
+                        <div class="industry-icon" aria-hidden="true">🏛️</div>
+                        <div class="industry-name">PUBLIC SECTOR</div>
                     </div>
                     <div class="industry-usecases">
                         <ul>
-                            <li>Contracts & legal agreements</li>
-                            <li>Court documents & case files</li>
-                            <li>Discovery documents & evidence</li>
-                            <li>Client intake forms & engagement letters</li>
+                            <li>Applications and supporting certificates</li>
+                            <li>Tender documents and compliance forms</li>
+                            <li>Greek and English documents in one pipeline</li>
                         </ul>
                     </div>
-                    <div class="industry-benefit">
-                        Process 10,000+ pages/hour, extract 500+ clause types
-                    </div>
-                </div>
-
-                <div class="industry-card reveal">
-                    <div class="industry-header">
-                        <div class="industry-icon">📦</div>
-                        <div class="industry-name">LOGISTICS & SUPPLY CHAIN</div>
-                    </div>
-                    <div class="industry-usecases">
-                        <ul>
-                            <li>Bills of lading & shipping manifests</li>
-                            <li>Customs documents & trade compliance</li>
-                            <li>Delivery confirmations & proof of delivery</li>
-                            <li>Purchase orders & packing slips</li>
-                        </ul>
-                    </div>
-                    <div class="industry-benefit">
-                        Real-time shipment tracking, 99% customs accuracy
-                    </div>
-                </div>
-
-                <div class="industry-card reveal">
-                    <div class="industry-header">
-                        <div class="industry-icon">🛒</div>
-                        <div class="industry-name">RETAIL & E-COMMERCE</div>
-                    </div>
-                    <div class="industry-usecases">
-                        <ul>
-                            <li>Supplier invoices & purchase orders</li>
-                            <li>Product receipts & returns</li>
-                            <li>Vendor contracts & agreements</li>
-                            <li>Customer ID verification</li>
-                        </ul>
-                    </div>
-                    <div class="industry-benefit">
-                        Automate AP/AR, 80% cost reduction in manual data entry
-                    </div>
-                </div>
-
-                <div class="industry-card reveal">
-                    <div class="industry-header">
-                        <div class="industry-icon">🏛️</div>
-                        <div class="industry-name">GOVERNMENT & PUBLIC SECTOR</div>
-                    </div>
-                    <div class="industry-usecases">
-                        <ul>
-                            <li>Permit applications & licenses</li>
-                            <li>Tax forms & declarations</li>
-                            <li>Citizen ID documents & certificates</li>
-                            <li>Grant applications & compliance reports</li>
-                        </ul>
-                    </div>
-                    <div class="industry-benefit">
-                        24/7 citizen service, 10x faster application processing
-                    </div>
+                    <div class="industry-benefit">Shorter queues with a person deciding every exception.</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Key Capabilities Section -->
-    <section class="capabilities-section">
-        <div class="capabilities-content">
-            <div class="section-header reveal">
-                <h2 class="section-title">What Sets This <span class="gradient-text">Apart</span></h2>
-                <p class="section-subtitle">Enterprise features that ensure production success</p>
-            </div>
-
-            <div class="capabilities-box reveal">
-                <p class="capabilities-text">
-                    Unlike basic OCR tools that fail on document variations, this platform combines
-                    Azure's battle-tested Document Intelligence with intelligent validation, human oversight,
-                    and enterprise integration. The result: 99%+ accuracy across any document type, any
-                    industry, with zero custom coding required. Deploy in hours using pre-built models,
-                    or train custom extractors with just 5 sample documents. Built-in HITL workflows ensure
-                    confidence in automation while maintaining human control where it matters. Complete audit
-                    trails, PII detection, and compliance reporting make this enterprise-ready from day one.
-                </p>
-
-                <div class="capabilities-features">
-                    <div class="capability-badge">Zero-template design</div>
-                    <div class="capability-badge">20+ pre-trained models</div>
-                    <div class="capability-badge">Custom models from 5 samples</div>
-                    <div class="capability-badge">100+ language support</div>
-                    <div class="capability-badge">99%+ accuracy guarantee</div>
-                    <div class="capability-badge">Human-in-the-loop built-in</div>
-                    <div class="capability-badge">Enterprise integration included</div>
-                    <div class="capability-badge">GDPR/HIPAA compliant</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Interactive Demo CTA -->
     <section class="interactive-demo-cta">
         <div class="demo-cta-content reveal">
-            <a href="interactive-idp-demo/index.html">
+            <a href="interactive-idp-demo/">
                 <div class="demo-cta-box">
-                    <div class="demo-cta-icon">🎮</div>
-                    <h3><span class="gradient-text">Watch AI-Powered OCR in Action</span></h3>
-                    <p>
-                        Experience our intelligent document processing pipeline. See OCR extraction, automated validation,
-                        and human-in-the-loop workflows process invoices, receipts, and contracts with 99%+ accuracy.
-                    </p>
+                    <div class="demo-cta-icon" aria-hidden="true">▶</div>
+                    <h3><span class="gradient-text">Run it in your browser</span></h3>
+                    <p>Process simulated documents: watch fields arrive with their evidence, validators flag problems, and decide a review question yourself before the record is posted.</p>
                     <div class="demo-cta-features">
-                        <div class="demo-feature">OCR Processing</div>
-                        <div class="demo-feature">99%+ Accuracy</div>
-                        <div class="demo-feature">Auto Validation</div>
-                        <div class="demo-feature">ERP Integration</div>
+                        <div class="demo-feature">Field evidence</div>
+                        <div class="demo-feature">Validators</div>
+                        <div class="demo-feature">Targeted review</div>
+                        <div class="demo-feature">Duplicate detection</div>
                     </div>
-                    <div class="btn btn-primary">
-                        Launch Interactive Demo →
-                    </div>
+                    <div class="btn btn-primary">Launch the interactive demo →</div>
                 </div>
             </a>
         </div>
     </section>
 
-    <!-- Footer CTA -->
     <section class="arch-footer">
         <div class="arch-footer-content reveal">
             <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
@@ -777,16 +477,17 @@ Format: PDF (scanned image)</div>
         </div>
     </section>
 
-        </main>
+    </main>
 
     <footer class="footer">
         <div class="container footer-inner">
             <p>© <span data-year>2026</span> Georgios Sakellariou</p>
-            <nav aria-label="Footer">
-                <a href="architecture-rag.html">RAG</a>
+            <nav aria-label="Architectures">
+                <a href="architecture-mcp.html">MCP Platform</a>
+                <a href="architecture-rag.html">Agentic RAG</a>
                 <a href="architecture-talk-to-data.html">Talk-to-Data</a>
-                <a href="architecture-ai-insights.html">AI Insights</a>
-                <a href="architecture-idp.html">Document AI</a>
+                <a href="architecture-ai-gateway.html">AI Gateway</a>
+                <a href="architecture-idp.html" aria-current="page">Document AI</a>
                 <a href="index.html">Home</a>
             </nav>
         </div>

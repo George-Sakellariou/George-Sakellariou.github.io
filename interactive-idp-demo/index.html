@@ -3,26 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Intelligent Document Processing - Interactive Demo · Georgios Sakellariou</title>
+    <title>Interactive demo · Intelligent Document Processing | Georgios Sakellariou</title>
     <meta name="description" content="Interactive, in-browser simulation of the Intelligent Document Processing reference architecture by Georgios Sakellariou.">
+    <meta name="theme-color" content="#FFFAF3">
+    <link rel="canonical" href="https://gsakellariou.dev/interactive-idp-demo/">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="../assets/css/demo-theme.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
 </head>
-<body class="min-h-screen">
+<body class="demo-page c-orange">
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="demo-bar">
-        <a href="../index.html" class="demo-brand"><span>GS</span><b>Georgios Sakellariou</b></a>
-        <span class="demo-label">Interactive demo · simulated data</span>
-        <a href="../architecture-idp.html" class="demo-back">← Read the architecture</a>
+        <a class="demo-brand" href="../index.html" aria-label="Georgios Sakellariou, home">
+            <span class="brand-mark" aria-hidden="true">GS</span>
+            <span class="demo-brand-name">Georgios Sakellariou</span>
+        </a>
+        <span class="demo-label">Interactive demo</span>
+        <a class="demo-back" href="../architecture-idp.html">← Read the architecture</a>
     </header>
-    <div id="root"></div>
-    <script type="text/babel" src="app.jsx"></script>
+
+    <main class="demo-main" id="main">
+        <header class="demo-head">
+            <p class="eyebrow"><span class="eyebrow-num">05</span>Intelligent Document Processing</p>
+            <h1>Turn documents into validated records, with evidence for every field.</h1>
+            <p>Process a clean invoice, decide a purchase-order mismatch yourself, and watch a duplicate get stopped before it reaches the ERP.</p>
+        </header>
+
+        <div id="demo"></div>
+        <noscript><p>This demo needs JavaScript. The <a href="../architecture-idp.html">architecture page</a> walks through the same flow step by step.</p></noscript>
+    </main>
+
+    <script src="../assets/js/demo-engine.js" defer></script>
+    <script src="demo.js" defer></script>
 </body>
 </html>

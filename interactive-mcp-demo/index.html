@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive demo · Enterprise MCP Platform | Georgios Sakellariou</title>
+    <meta name="description" content="Interactive, in-browser simulation of the Enterprise MCP Platform reference architecture by Georgios Sakellariou.">
+    <meta name="theme-color" content="#FFFAF3">
+    <link rel="canonical" href="https://gsakellariou.dev/interactive-mcp-demo/">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
+</head>
+<body class="demo-page c-violet">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="demo-bar">
+        <a class="demo-brand" href="../index.html" aria-label="Georgios Sakellariou, home">
+            <span class="brand-mark" aria-hidden="true">GS</span>
+            <span class="demo-brand-name">Georgios Sakellariou</span>
+        </a>
+        <span class="demo-label">Interactive demo</span>
+        <a class="demo-back" href="../architecture-mcp.html">← Read the architecture</a>
+    </header>
+
+    <main class="demo-main" id="main">
+        <header class="demo-head">
+            <p class="eyebrow"><span class="eyebrow-num">01</span>Enterprise MCP Platform</p>
+            <h1>Watch an agent work through a governed MCP gateway.</h1>
+            <p>Pick a scenario: a read-only question, a write that needs your approval, a request that breaks policy, or a document carrying a prompt injection. Every call goes through identity, policy and audit, exactly as in the blueprint.</p>
+        </header>
+
+        <div id="demo"></div>
+        <noscript><p>This demo needs JavaScript. The <a href="../architecture-mcp.html">architecture page</a> walks through the same flow step by step.</p></noscript>
+    </main>
+
+    <script src="../assets/js/demo-engine.js" defer></script>
+    <script src="demo.js" defer></script>
+</body>
+</html>

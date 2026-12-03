@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive demo · AI Gateway &amp; LLMOps Platform | Georgios Sakellariou</title>
+    <meta name="description" content="Interactive, in-browser simulation of the AI Gateway &amp; LLMOps Platform reference architecture by Georgios Sakellariou.">
+    <meta name="theme-color" content="#FFFAF3">
+    <link rel="canonical" href="https://gsakellariou.dev/interactive-ai-gateway-demo/">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/demo.css">
+</head>
+<body class="demo-page c-pink">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="demo-bar">
+        <a class="demo-brand" href="../index.html" aria-label="Georgios Sakellariou, home">
+            <span class="brand-mark" aria-hidden="true">GS</span>
+            <span class="demo-brand-name">Georgios Sakellariou</span>
+        </a>
+        <span class="demo-label">Interactive demo</span>
+        <a class="demo-back" href="../architecture-ai-gateway.html">← Read the architecture</a>
+    </header>
+
+    <main class="demo-main" id="main">
+        <header class="demo-head">
+            <p class="eyebrow"><span class="eyebrow-num">04</span>AI Gateway &amp; LLMOps Platform</p>
+            <h1>Send requests through one governed front door for every model.</h1>
+            <p>See routing by data class and task, PII redaction, prompt caching, provider failover and a blocked prompt injection, with the latency and cost of every call.</p>
+        </header>
+
+        <div id="demo"></div>
+        <noscript><p>This demo needs JavaScript. The <a href="../architecture-ai-gateway.html">architecture page</a> walks through the same flow step by step.</p></noscript>
+    </main>
+
+    <script src="../assets/js/demo-engine.js" defer></script>
+    <script src="demo.js" defer></script>
+</body>
+</html>

@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enterprise RAG System | Georgios Sakellariou</title>
-    <meta name="description" content="Production-grade RAG architecture with intelligent caching, hybrid search, and multi-layer document processing for enterprise AI systems.">
+    <title>Agentic RAG Knowledge Assistant | Georgios Sakellariou</title>
+    <meta name="description" content="Reference architecture for agentic retrieval-augmented generation: query planning, hybrid and graph retrieval, permission-aware search, citation verification and continuous evaluation.">
     <meta name="theme-color" content="#FFFAF3">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Enterprise RAG System | Georgios Sakellariou">
-    <meta property="og:description" content="Production-grade RAG architecture with intelligent caching, hybrid search, and multi-layer document processing for enterprise AI systems.">
+    <meta property="og:url" content="https://gsakellariou.dev/architecture-rag.html">
+    <meta property="og:title" content="Agentic RAG Knowledge Assistant | Georgios Sakellariou">
+    <meta property="og:description" content="Reference architecture for agentic retrieval-augmented generation: query planning, hybrid and graph retrieval, permission-aware search, citation verification and continuous evaluation.">
     <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://gsakellariou.dev/architecture-rag.html">
@@ -54,140 +55,143 @@
 
     <main id="main">
 
-    <!-- Hero Section -->
     <section class="arch-hero">
         <div class="arch-hero-content reveal">
             <a href="index.html#work" class="back-button">← All architectures</a>
-            <h1>Enterprise <span class="gradient-text">RAG System</span></h1>
-            <p class="subtitle">Intelligent Document Retrieval with Multi-Layer Caching</p>
-            <p class="description">
-                A production-grade RAG architecture that combines Azure AI Search with intelligent caching
-                strategies to deliver accurate document-based answers at scale. Designed for enterprise
-                environments requiring high throughput, low latency, and cost-efficient LLM operations.
-            </p>
+            <p class="eyebrow"><span class="eyebrow-num">02</span>Reference architecture</p>
+            <h1>Agentic <span class="gradient-text">RAG</span> Knowledge Assistant</h1>
+            <p class="subtitle">Grounded, permission-aware answers over enterprise knowledge</p>
+            <p class="description">A current-generation retrieval architecture. An agent plans the search, retrieves from hybrid indexes and a knowledge graph with document permissions enforced, and answers only when every claim is backed by a verified citation. Continuous evaluation keeps quality measurable long after go-live.</p>
+            <ul class="chips hero-tags"><li>Azure AI Search</li><li>pgvector</li><li>GraphRAG</li><li>LangGraph</li><li>Ragas</li><li>Langfuse</li></ul>
         </div>
     </section>
 
-    <!-- Challenge Section -->
     <section class="challenge-section">
         <div class="challenge-content">
             <div class="section-header reveal">
                 <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
-                <p class="section-subtitle">Key problems this architecture solves</p>
+                <p class="section-subtitle">Why first-generation RAG disappoints in production</p>
             </div>
 
             <div class="challenge-grid">
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">📚</div>
-                    <p>
-                        Enterprise knowledge scattered across thousands of documents (PDF, DOCX, internal wikis)
-                        making information discovery slow and inefficient.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">📚</div>
+                    <p>Knowledge is spread across SharePoint, wikis, tickets and PDFs full of tables and scans, and fixed-size chunking destroys the structure answers depend on.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">🔍</div>
-                    <p>
-                        Traditional keyword search misses semantic context and relationships between concepts,
-                        leading to incomplete or irrelevant results.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🧩</div>
+                    <p>Real questions have several parts, such as comparing two policy versions, which a single similarity search cannot answer.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">⚠️</div>
-                    <p>
-                        Direct LLM queries without retrieval lead to hallucinations and incorrect information,
-                        undermining trust in AI-powered systems.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">🔒</div>
+                    <p>People must only ever see content they are entitled to. A flat index or a shared answer cache can leak restricted documents.</p>
                 </div>
 
                 <div class="challenge-card reveal">
-                    <div class="challenge-icon">💰</div>
-                    <p>
-                        High costs and slow response times when processing large document sets repeatedly,
-                        making enterprise deployments economically unfeasible.
-                    </p>
+                    <div class="challenge-icon" aria-hidden="true">📏</div>
+                    <p>Without measurement, nobody can tell whether a new prompt, model or chunking strategy made answers better or worse.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Diagram Section -->
     <section class="diagram-section">
         <div class="diagram-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
-                <p class="section-subtitle">End-to-end data flow and components</p>
+                <p class="section-subtitle">Ingestion, agentic retrieval, verified generation and evaluation</p>
             </div>
 
             <div class="diagram-container reveal">
                 <div class="diagram-flow">
-                    <!-- Stage 1: Document Ingestion -->
-                    <div class="flow-stage stage-ingestion">
-                        <div class="stage-title">📥 Document Ingestion</div>
+                    <div class="flow-stage stage-sky">
+                        <div class="stage-title">📥 Ingestion &amp; parsing</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Azure Blob Storage</div>
-                                <div class="component-subtitle">Document Repository</div>
+                                <div class="component-title">Connectors</div>
+                                <div class="component-subtitle">SharePoint · Confluence · file shares · incremental sync</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Azure Functions</div>
-                                <div class="component-subtitle">Parsing & Chunking</div>
+                                <div class="component-title">Layout-aware parsing</div>
+                                <div class="component-subtitle">tables · headings · scans through a vision model</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Contextual chunking</div>
+                                <div class="component-subtitle">section-aware · document context prepended</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 2: Embedding & Indexing -->
-                    <div class="flow-stage stage-embedding">
-                        <div class="stage-title">🧮 Embedding & Indexing</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-violet">
+                        <div class="stage-title">🗂️ Indexing</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">Azure OpenAI Embeddings</div>
-                                <div class="component-subtitle">text-embedding-3-large</div>
+                                <div class="component-title">Hybrid index</div>
+                                <div class="component-subtitle">dense vectors + BM25 + metadata filters</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Azure AI Search</div>
-                                <div class="component-subtitle">Vector Database</div>
+                                <div class="component-title">Knowledge graph</div>
+                                <div class="component-subtitle">entities · relationships · versions</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Permission sync</div>
+                                <div class="component-subtitle">document ACLs stored on every chunk</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 3: Query Path -->
-                    <div class="flow-stage stage-query">
-                        <div class="stage-title">🎯 User Query Path</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-mint">
+                        <div class="stage-title">🧭 Agentic retrieval</div>
                         <div class="flow-components">
                             <div class="flow-component highlight">
-                                <div class="component-title">Redis Cache</div>
-                                <div class="component-subtitle">Semantic Caching ⚡</div>
+                                <div class="component-title">Query planner</div>
+                                <div class="component-subtitle">decompose · rewrite · route</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Hybrid Search</div>
-                                <div class="component-subtitle">Vector + BM25</div>
+                                <div class="component-title">Iterative retrieval</div>
+                                <div class="component-subtitle">repeat until the evidence is sufficient</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Re-ranking</div>
-                                <div class="component-subtitle">Cross-Encoder</div>
+                                <div class="component-title">Re-ranker</div>
+                                <div class="component-subtitle">cross-encoder relevance scoring</div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="flow-arrow">↓</div>
-
-                    <!-- Stage 4: LLM Processing -->
-                    <div class="flow-stage stage-llm">
-                        <div class="stage-title">🤖 LLM Processing</div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-pink">
+                        <div class="stage-title">✍️ Grounded generation</div>
                         <div class="flow-components">
                             <div class="flow-component">
-                                <div class="component-title">GPT-5</div>
-                                <div class="component-subtitle">Context + Prompt</div>
+                                <div class="component-title">Answer composer</div>
+                                <div class="component-subtitle">via the AI gateway · prompt caching</div>
                             </div>
                             <div class="flow-component">
-                                <div class="component-title">Response Streaming</div>
-                                <div class="component-subtitle">Real-time Delivery</div>
+                                <div class="component-title">Citation verifier</div>
+                                <div class="component-subtitle">every claim mapped to a passage</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Abstain path</div>
+                                <div class="component-subtitle">“not found” instead of a guess</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-orange">
+                        <div class="stage-title">📊 Evaluation &amp; feedback</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Offline evals</div>
+                                <div class="component-subtitle">golden set · faithfulness · context recall</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Online monitoring</div>
+                                <div class="component-subtitle">traces · user feedback · drift</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Release gates</div>
+                                <div class="component-subtitle">no deploy below agreed thresholds</div>
                             </div>
                         </div>
                     </div>
@@ -196,223 +200,255 @@
         </div>
     </section>
 
-    <!-- Components Section -->
     <section class="components-section">
         <div class="components-content">
             <div class="section-header reveal">
                 <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
-                <p class="section-subtitle">Technical building blocks and Azure services</p>
+                <p class="section-subtitle">The building blocks, and the technology behind each</p>
             </div>
 
             <div class="components-grid">
                 <div class="component-card reveal">
-                    <div class="component-icon">📁</div>
-                    <h3>Document Storage</h3>
-                    <div class="azure-service">Azure Blob Storage</div>
-                    <p>
-                        Centralized repository for enterprise documents (PDF, DOCX, TXT). Supports versioning
-                        and metadata tagging for efficient organization.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🧾</div>
+                    <h3>Document understanding</h3>
+                    <div class="azure-service">Document Intelligence · Docling · vision LLM</div>
+                    <p>Layout-aware parsing keeps tables, headings and reading order. Scanned pages and charts go through a vision model, so nothing is lost before indexing.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">⚙️</div>
-                    <h3>Document Processing</h3>
-                    <div class="azure-service">Azure Functions</div>
-                    <p>
-                        Serverless parsing and chunking pipeline. Extracts text, splits into 1000-token
-                        segments with 200-token overlap, preserves document structure and metadata.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🗄️</div>
+                    <h3>Hybrid search index</h3>
+                    <div class="azure-service">Azure AI Search · pgvector · OpenSearch</div>
+                    <p>Dense vectors, BM25 and metadata filters in one query, merged with reciprocal-rank fusion. Every chunk carries its document's access-control list.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🧮</div>
-                    <h3>Vector Embeddings</h3>
-                    <div class="azure-service">Azure OpenAI Embeddings</div>
-                    <p>
-                        Converts text chunks into high-dimensional vectors capturing semantic meaning.
-                        Enables similarity-based retrieval beyond keyword matching.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🕸️</div>
+                    <h3>Knowledge graph</h3>
+                    <div class="azure-service">GraphRAG · Neo4j</div>
+                    <p>Entities, relationships and document versions are extracted at ingestion, so the system can answer “what changed” and “who owns this” questions that vectors miss.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🗄️</div>
-                    <h3>Hybrid Search Index</h3>
-                    <div class="azure-service">Azure AI Search</div>
-                    <p>
-                        Combines vector similarity search with BM25 keyword ranking. Provides both semantic
-                        understanding and exact term matching for optimal retrieval accuracy.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">🧭</div>
+                    <h3>Retrieval agent</h3>
+                    <div class="azure-service">LangGraph · Agent SDK</div>
+                    <p>Plans sub-queries, chooses the right index for each, and loops until the evidence covers the question or a step budget runs out.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">⚡</div>
-                    <h3>Semantic Cache</h3>
-                    <div class="azure-service">Azure Cache for Redis</div>
-                    <p>
-                        Multi-tier caching strategy. Stores exact query matches and semantically similar
-                        queries to minimize redundant LLM calls and reduce response latency.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">✅</div>
+                    <h3>Citation verifier</h3>
+                    <div class="azure-service">Entailment check · structured output</div>
+                    <p>Each sentence in the draft answer must map to a retrieved passage. Unsupported claims are removed, and if too little survives the assistant says it does not know.</p>
                 </div>
 
                 <div class="component-card reveal">
-                    <div class="component-icon">🤖</div>
-                    <h3>Language Model</h3>
-                    <div class="azure-service">Azure OpenAI (GPT-5)</div>
-                    <p>
-                        Generates contextual answers using retrieved document chunks. Engineered prompts
-                        ensure grounded responses with source citations and minimal hallucination.
-                    </p>
+                    <div class="component-icon" aria-hidden="true">📈</div>
+                    <h3>Evaluation &amp; observability</h3>
+                    <div class="azure-service">Ragas · Langfuse · OpenTelemetry</div>
+                    <p>A golden question set scores faithfulness, relevance and context recall on every change, and production traces feed new test cases.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Data Flow Section -->
     <section class="dataflow-section">
         <div class="dataflow-content">
             <div class="section-header reveal">
-                <h2 class="section-title">Data Flow: <span class="gradient-text">Question to Answer</span></h2>
-                <p class="section-subtitle">Step-by-step journey through the system</p>
+                <h2 class="section-title">Question to <span class="gradient-text">Verified Answer</span></h2>
+                <p class="section-subtitle">A two-part question that a single similarity search would get wrong</p>
             </div>
 
             <div class="flow-timeline">
-                <!-- Step 1 -->
                 <div class="flow-step reveal">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <div class="step-title">User Query Received</div>
-                        <div class="step-description">
-                            User submits a question through the interface.
-                        </div>
-                        <div class="step-example">
-                            "What is our company's remote work policy?"
-                        </div>
+                        <div class="step-title">Question &amp; identity</div>
+                        <div class="step-description">The question arrives with the user's identity and group memberships attached, which every later retrieval step uses as a filter.</div>
+                        <div class="step-example">“How did the contractor travel policy change between 2025 and 2026?”</div>
+                        <div class="step-badge">groups: HR · Finance</div>
                     </div>
                 </div>
 
-                <!-- Step 2 -->
                 <div class="flow-step reveal">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <div class="step-title">Semantic Cache Check</div>
-                        <div class="step-description">
-                            System checks Redis cache for identical or similar questions using vector
-                            similarity threshold &gt; 0.95.
-                        </div>
-                        <div class="step-badge">Cache Hit: Instant Response</div>
-                        <div class="step-badge">Cache Miss: Continue</div>
+                        <div class="step-title">Plan</div>
+                        <div class="step-description">The planner splits the question into targeted sub-queries and a graph lookup for the policy's versions.</div>
+                        <pre class="step-code"><code>1. search: contractor travel policy 2025
+2. search: contractor travel policy 2026
+3. graph:  versions_of("Travel Policy") → change log</code></pre>
                     </div>
                 </div>
 
-                <!-- Step 3 -->
                 <div class="flow-step reveal">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <div class="step-title">Hybrid Search Execution</div>
-                        <div class="step-description">
-                            Query converted to embedding, then searches Azure AI Search using both
-                            vector similarity and BM25 keyword matching.
-                        </div>
-                        <div class="step-result">20 candidate chunks retrieved</div>
+                        <div class="step-title">Permission-filtered hybrid search</div>
+                        <div class="step-description">Each sub-query runs against the hybrid index with the user's groups as a filter, so restricted content never enters the candidate set.</div>
+                        <div class="step-result">24 candidates · 3 restricted documents excluded</div>
                     </div>
                 </div>
 
-                <!-- Step 4 -->
                 <div class="flow-step reveal">
                     <div class="step-number">4</div>
                     <div class="step-content">
-                        <div class="step-title">Document Retrieval & Re-ranking</div>
-                        <div class="step-description">
-                            Top 20 candidate chunks retrieved, then re-ranked using cross-encoder model
-                            to select most relevant chunks.
-                        </div>
-                        <div class="step-result">Top 5 chunks selected</div>
+                        <div class="step-title">Graph hop</div>
+                        <div class="step-description">The knowledge graph returns both policy versions and the linked change log, which plain vector search would likely have missed.</div>
+                        <div class="step-badge">v2025.2 → v2026.1 · change log #118</div>
                     </div>
                 </div>
 
-                <!-- Step 5 -->
                 <div class="flow-step reveal">
                     <div class="step-number">5</div>
                     <div class="step-content">
-                        <div class="step-title">Context Assembly & Prompt Construction</div>
-                        <div class="step-description">
-                            Selected chunks combined with engineered prompt template, includes instructions
-                            for grounding and source citation.
-                        </div>
-                        <div class="step-badge">~3000 tokens</div>
+                        <div class="step-title">Re-rank &amp; sufficiency check</div>
+                        <div class="step-description">The re-ranker keeps the six strongest passages. The agent checks that both years are covered before it stops retrieving.</div>
+                        <div class="step-result">coverage 2 / 2 · 6 passages kept</div>
                     </div>
                 </div>
 
-                <!-- Step 6 -->
                 <div class="flow-step reveal">
                     <div class="step-number">6</div>
                     <div class="step-content">
-                        <div class="step-title">LLM Generation</div>
-                        <div class="step-description">
-                            GPT-5 processes prompt + context, generates answer with source references,
-                            streams response for better UX.
-                        </div>
+                        <div class="step-title">Grounded draft</div>
+                        <div class="step-description">The composer writes the answer through the AI gateway. The stable system prompt and tool definitions are served from the provider's prompt cache.</div>
+                        <div class="step-badge">82% of input tokens from cache</div>
                     </div>
                 </div>
 
-                <!-- Step 7 -->
                 <div class="flow-step reveal">
                     <div class="step-number">7</div>
                     <div class="step-content">
-                        <div class="step-title">Response Caching</div>
-                        <div class="step-description">
-                            Final answer cached in Redis (both exact query and semantic embedding)
-                            for future reuse.
-                        </div>
-                        <div class="step-badge">TTL: 24 hours</div>
+                        <div class="step-title">Citation verification</div>
+                        <div class="step-description">Every sentence is checked against its cited passage. Claims without support are removed before anything reaches the user.</div>
+                        <div class="step-result">5 of 5 claims supported</div>
                     </div>
                 </div>
 
-                <!-- Step 8 -->
                 <div class="flow-step reveal">
                     <div class="step-number">8</div>
                     <div class="step-content">
-                        <div class="step-title">Answer Delivered</div>
-                        <div class="step-description">
-                            Structured response with answer text + source document citations returned to user.
-                        </div>
-                        <div class="step-example">
-                            "According to our Employee Handbook (Section 4.2), remote work is available
-                            2 days per week for eligible positions..."
-                        </div>
+                        <div class="step-title">Answer &amp; trace</div>
+                        <div class="step-description">The user gets the answer with clickable citations. The full trace is stored, and low-rated answers become new evaluation cases.</div>
+                        <div class="step-example">“Per-diem rates rose from €45 to €55, and approval for trips over €2,000 moved from line managers to Finance [Travel Policy v2026.1, §3.2; Change log #118].”</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Demo CTA -->
+    <section class="decisions-section">
+        <div class="decisions-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Design <span class="gradient-text">Decisions</span></h2>
+                <p class="section-subtitle">What changed compared with first-generation RAG</p>
+            </div>
+
+            <div class="decision-grid">
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">01</span>Plan, then retrieve</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>One similarity search per question.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Multi-part questions need several targeted searches, and the planner can send numeric questions to a SQL tool instead of the text index.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">02</span>Permissions at chunk level</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Filtering results after the answer is generated.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Content a user cannot see must never enter the model's context in the first place.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">03</span>Prompt caching, not answer caching</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>A semantic cache of final answers.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Cached answers go stale and can cross permission boundaries. Caching the stable prompt prefix cuts cost and latency safely.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">04</span>Abstain over guess</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Always producing an answer.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>In regulated settings a confident wrong answer costs far more than “I couldn't find that in the documents you can access”.</span></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="industry-section">
+        <div class="industry-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Where it <span class="gradient-text">Applies</span></h2>
+                <p class="section-subtitle">Typical deployments</p>
+            </div>
+
+            <div class="industry-grid">
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏦</div>
+                        <div class="industry-name">FINANCIAL SERVICES</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Policy and procedure assistants for front-office staff</li>
+                            <li>Product terms and fee schedules with version history</li>
+                            <li>Regulatory circulars, cross-referenced to internal policy</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Fast, cited answers that compliance teams can verify.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏛️</div>
+                        <div class="industry-name">PUBLIC SECTOR</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Legislation and circular search for case handlers</li>
+                            <li>Answers in Greek and English over the same sources</li>
+                            <li>Audit trail of every answer and its sources</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Consistent answers across offices, traceable to the source.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏭</div>
+                        <div class="industry-name">ENTERPRISE</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>IT and HR self-service over wikis and tickets</li>
+                            <li>Engineering knowledge across manuals and drawings</li>
+                            <li>Onboarding assistants that respect team permissions</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Fewer tickets, and knowledge that stays findable.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="interactive-demo-cta">
         <div class="demo-cta-content reveal">
-            <a href="interactive-rag-demo/index.html">
+            <a href="interactive-rag-demo/">
                 <div class="demo-cta-box">
-                    <div class="demo-cta-icon">🎮</div>
-                    <h3><span class="gradient-text">Experience the System Live</span></h3>
-                    <p>
-                        See this RAG architecture in action with our interactive visualization. Watch data flow through
-                        the pipeline, compare cache hits vs misses, and explore real-time metrics.
-                    </p>
+                    <div class="demo-cta-icon" aria-hidden="true">▶</div>
+                    <h3><span class="gradient-text">Run it in your browser</span></h3>
+                    <p>Ask the assistant questions and watch it plan, retrieve with permissions enforced, verify its citations, and decline to answer when the evidence isn't there.</p>
                     <div class="demo-cta-features">
-                        <div class="demo-feature">Animated Data Flow</div>
-                        <div class="demo-feature">Real-time Metrics</div>
-                        <div class="demo-feature">Cost Analysis</div>
-                        <div class="demo-feature">Interactive Controls</div>
+                        <div class="demo-feature">Query planning</div>
+                        <div class="demo-feature">Permission filtering</div>
+                        <div class="demo-feature">Citation checks</div>
+                        <div class="demo-feature">Abstain path</div>
                     </div>
-                    <div class="btn btn-primary">
-                        Launch Interactive Demo →
-                    </div>
+                    <div class="btn btn-primary">Launch the interactive demo →</div>
                 </div>
             </a>
         </div>
     </section>
 
-    <!-- Footer CTA -->
     <section class="arch-footer">
         <div class="arch-footer-content reveal">
             <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
@@ -425,15 +461,16 @@
         </div>
     </section>
 
-        </main>
+    </main>
 
     <footer class="footer">
         <div class="container footer-inner">
             <p>© <span data-year>2026</span> Georgios Sakellariou</p>
-            <nav aria-label="Footer">
-                <a href="architecture-rag.html">RAG</a>
+            <nav aria-label="Architectures">
+                <a href="architecture-mcp.html">MCP Platform</a>
+                <a href="architecture-rag.html" aria-current="page">Agentic RAG</a>
                 <a href="architecture-talk-to-data.html">Talk-to-Data</a>
-                <a href="architecture-ai-insights.html">AI Insights</a>
+                <a href="architecture-ai-gateway.html">AI Gateway</a>
                 <a href="architecture-idp.html">Document AI</a>
                 <a href="index.html">Home</a>
             </nav>

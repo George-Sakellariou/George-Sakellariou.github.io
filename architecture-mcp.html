@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise MCP Platform | Georgios Sakellariou</title>
+    <meta name="description" content="Reference architecture for exposing core business systems to AI agents through the Model Context Protocol: intent-level tools, delegated OAuth, policy checks, human approval and a full audit trail.">
+    <meta name="theme-color" content="#FFFAF3">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://gsakellariou.dev/architecture-mcp.html">
+    <meta property="og:title" content="Enterprise MCP Platform | Georgios Sakellariou">
+    <meta property="og:description" content="Reference architecture for exposing core business systems to AI agents through the Model Context Protocol: intent-level tools, delegated OAuth, policy checks, human approval and a full audit trail.">
+    <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://gsakellariou.dev/architecture-mcp.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/arch.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="arch-page c-violet">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+        <div class="nav-bar">
+            <a href="index.html" class="brand" aria-label="Georgios Sakellariou, home">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span class="brand-name">Georgios Sakellariou</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="index.html#expertise">Expertise</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#work" class="active">Architectures</a>
+                <a href="index.html#lab">Lab</a>
+                <a href="index.html#principles">Principles</a>
+            </nav>
+            <a href="index.html#contact" class="btn btn-ink btn-sm nav-cta">Let's talk</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+            <a href="index.html#expertise">Expertise</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#work">Architectures</a>
+            <a href="index.html#lab">Lab</a>
+            <a href="index.html#principles">Principles</a>
+            <a href="index.html#contact" class="btn btn-ink">Let's talk</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+    <section class="arch-hero">
+        <div class="arch-hero-content reveal">
+            <a href="index.html#work" class="back-button">← All architectures</a>
+            <p class="eyebrow"><span class="eyebrow-num">01</span>Main blueprint</p>
+            <h1>Enterprise <span class="gradient-text">MCP Platform</span></h1>
+            <p class="subtitle">Governed tool access for every AI agent in the enterprise</p>
+            <p class="description">The blueprint I use to connect AI agents to core business systems through the Model Context Protocol. Business capabilities become typed, least-privilege MCP tools behind one gateway, which applies the user's identity, policy checks, human approval for high-risk actions and an audit trail to every call. Each integration is built once, and every agent, copilot and IDE assistant can use it safely.</p>
+            <ul class="chips hero-tags"><li>MCP</li><li>Streamable HTTP</li><li>OAuth 2.1</li><li>OPA / Cedar</li><li>OpenTelemetry</li><li>TypeScript · Python SDKs</li></ul>
+        </div>
+    </section>
+
+    <section class="challenge-section">
+        <div class="challenge-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
+                <p class="section-subtitle">What goes wrong when every agent team integrates on its own</p>
+            </div>
+
+            <div class="challenge-grid">
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🔌</div>
+                    <p>Every agent team writes its own one-off integrations to the same core systems, so effort is duplicated and nobody owns their security or quality.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🔐</div>
+                    <p>Agents running on shared service accounts can see and change far more than the person they act for, which no CISO or regulator will accept.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">⚠️</div>
+                    <p>Write actions such as orders, payments or record changes need approvals, idempotency and rollback, which ad-hoc function calling rarely provides.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🔎</div>
+                    <p>When something goes wrong, there is no single trace of which agent called which tool, with which arguments, on whose behalf.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="diagram-section">
+        <div class="diagram-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
+                <p class="section-subtitle">From the agent to the system of record, with control at every hop</p>
+            </div>
+
+            <div class="diagram-container reveal">
+                <div class="diagram-flow">
+                    <div class="flow-stage stage-sky">
+                        <div class="stage-title">🧑‍💻 Agents &amp; clients</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">AI agents &amp; copilots</div>
+                                <div class="component-subtitle">in-house · Agent SDKs · Foundry</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">IDE &amp; desktop assistants</div>
+                                <div class="component-subtitle">any MCP-compatible host</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Workflow engines</div>
+                                <div class="component-subtitle">Temporal · LangGraph</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-violet">
+                        <div class="stage-title">🛡️ MCP gateway</div>
+                        <div class="flow-components">
+                            <div class="flow-component highlight">
+                                <div class="component-title">Identity &amp; token exchange</div>
+                                <div class="component-subtitle">OAuth 2.1 · on-behalf-of · per-tool scopes</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Policy engine</div>
+                                <div class="component-subtitle">OPA / Cedar · attribute-based rules</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Tool registry</div>
+                                <div class="component-subtitle">approved servers · versioned catalogue</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Quotas &amp; rate limits</div>
+                                <div class="component-subtitle">per user · per agent · per tool</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-mint">
+                        <div class="stage-title">🧩 Domain MCP servers</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Portfolio server</div>
+                                <div class="component-subtitle">positions · performance · suitability</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Orders server</div>
+                                <div class="component-subtitle">draft · preview · submit</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Customer &amp; KYC server</div>
+                                <div class="component-subtitle">read-only profile · documents</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Knowledge server</div>
+                                <div class="component-subtitle">resources · policy search</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-pink">
+                        <div class="stage-title">✋ Safety controls</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Human approval</div>
+                                <div class="component-subtitle">MCP elicitation · four-eyes rules</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Safe writes</div>
+                                <div class="component-subtitle">dry-run · idempotency keys · rollback</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Output filtering</div>
+                                <div class="component-subtitle">schema checks · PII masking</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-orange">
+                        <div class="stage-title">🏦 Systems of record</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Core banking &amp; wealth platform</div>
+                                <div class="component-subtitle">REST · SOAP · events</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">ERP &amp; CRM</div>
+                                <div class="component-subtitle">official APIs only</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Data platform</div>
+                                <div class="component-subtitle">read replicas for analytics tools</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-gold">
+                        <div class="stage-title">📊 Observability &amp; assurance</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Audit log</div>
+                                <div class="component-subtitle">who · what · on whose behalf · outcome</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Distributed tracing</div>
+                                <div class="component-subtitle">OpenTelemetry GenAI conventions</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Contract tests &amp; evals</div>
+                                <div class="component-subtitle">tool-selection accuracy in CI</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="components-section">
+        <div class="components-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
+                <p class="section-subtitle">The building blocks, and the technology behind each</p>
+            </div>
+
+            <div class="components-grid">
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🧱</div>
+                    <h3>Intent-level tool design</h3>
+                    <div class="azure-service">MCP SDKs · TypeScript · Python · C#</div>
+                    <p>Tools are modelled on business intents (<code>draft_rebalance</code>, not <code>POST /orders</code>), with strict JSON schemas, clear descriptions and structured output, so models pick the right tool and every result is machine-checkable.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🔐</div>
+                    <h3>Identity &amp; delegation</h3>
+                    <div class="azure-service">OAuth 2.1 · Entra ID · Keycloak</div>
+                    <p>The agent acts with the user's own identity through token exchange. Each tool declares the scopes it needs, tokens are short-lived and audience-bound, and no secret ever appears in a prompt.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🛡️</div>
+                    <h3>MCP gateway</h3>
+                    <div class="azure-service">Gateway · OPA / Cedar</div>
+                    <p>One entry point authenticates every call, applies attribute-based policy per tool and argument, enforces quotas and exposes only servers from the approved registry.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">✋</div>
+                    <h3>Human approval</h3>
+                    <div class="azure-service">MCP elicitation · approval queue</div>
+                    <p>High-risk tools pause for an explicit decision, and the approver sees the exact arguments. Low-risk reads flow straight through, so people review what matters.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">♻️</div>
+                    <h3>Safe writes</h3>
+                    <div class="azure-service">Idempotency keys · dry-run</div>
+                    <p>Every write supports a preview mode and an idempotency key, so retries never double-submit and every change can be traced and reversed.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">📈</div>
+                    <h3>Observability &amp; evals</h3>
+                    <div class="azure-service">OpenTelemetry · Langfuse</div>
+                    <p>Each call is traced end to end with user, agent, tool, arguments and outcome. Contract tests and tool-selection evals run in CI before any server version ships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dataflow-section">
+        <div class="dataflow-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Request to <span class="gradient-text">Audited Action</span></h2>
+                <p class="section-subtitle">An advisor asks an agent to rebalance a client portfolio and place the orders</p>
+            </div>
+
+            <div class="flow-timeline">
+                <div class="flow-step reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Request &amp; tool discovery</div>
+                        <div class="step-description">The agent receives the request and lists the tools the gateway exposes. Only tools the advisor's role allows are returned, so the model never sees the rest.</div>
+                        <div class="step-example">“Rebalance portfolio P-2041 back to its moderate-risk model and place the orders.”</div>
+                        <div class="step-badge">6 of 41 tools visible</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Delegated sign-in</div>
+                        <div class="step-description">The gateway exchanges the advisor's token for a short-lived token bound to the wealth servers, carrying only the scopes this task needs.</div>
+                        <pre class="step-code"><code>scope: wealth:read orders:draft
+audience: mcp://wealth  ·  ttl: 300 s
+act-as: advisor-118  ·  agent: rebalancer</code></pre>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Read-only tools</div>
+                        <div class="step-description"><code>portfolio.get_positions</code> and <code>risk.suitability_check</code> run as reads. Results come back as structured content and are validated against each tool's output schema.</div>
+                        <div class="step-result">38 holdings · drift 6.2% · suitability: moderate ✓</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Draft in preview mode</div>
+                        <div class="step-description"><code>orders.draft_rebalance</code> runs as a dry run and returns the proposed orders with an idempotency key, without touching the order book.</div>
+                        <div class="step-badge">4 orders · €182,400 · dry-run</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Policy check</div>
+                        <div class="step-description">The policy engine evaluates the call against the advisor's limits and the client's mandate. Anything outside them is blocked before it reaches the core system.</div>
+                        <div class="step-result">allow · within €250k advisor limit · mandate ok</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">Human approval</div>
+                        <div class="step-description">Submitting orders is a high-risk tool, so the gateway raises an elicitation. The advisor sees the exact orders and approves or rejects them; the model cannot skip this step.</div>
+                        <div class="step-warning">Approval required: orders.submit (4 orders)</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <div class="step-title">Idempotent submit &amp; audit</div>
+                        <div class="step-description">On approval, the orders are submitted with the same idempotency key. The trace, the approval and the system's response are written to the audit log.</div>
+                        <div class="step-result">4 orders accepted · audit record #7f3a · 2.8 s end to end</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="decisions-section">
+        <div class="decisions-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Design <span class="gradient-text">Decisions</span></h2>
+                <p class="section-subtitle">Choices that separate a demo from a platform a bank can run</p>
+            </div>
+
+            <div class="decision-grid">
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">01</span>Intent-level tools, not API mirrors</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>One tool per REST endpoint, generated from an OpenAPI file.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Fewer, well-described tools raise tool-selection accuracy, and business rules stay in code rather than in the prompt.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">02</span>Delegated identity, not service accounts</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>A shared API key per agent with broad permissions.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>The agent can never do more than the person it acts for, and every action is attributable to a human.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">03</span>Remote servers behind a gateway</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Local stdio servers installed on every laptop.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>One governed deployment with central upgrades, and the gateway sees and controls every call.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">04</span>Approval as a tool property</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Asking the model to request confirmation before risky actions.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>The gateway enforces it deterministically, so a prompt injection cannot talk its way past it.</span></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="industry-section">
+        <div class="industry-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Where it <span class="gradient-text">Applies</span></h2>
+                <p class="section-subtitle">The same platform, different systems behind it</p>
+            </div>
+
+            <div class="industry-grid">
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏦</div>
+                        <div class="industry-name">BANKING &amp; WEALTH</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Advisor copilots that read portfolios and draft orders</li>
+                            <li>Mandate and limit checks on every write</li>
+                            <li>Four-eyes approval for client-impacting actions</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Agents work inside the same controls as the people they assist.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏛️</div>
+                        <div class="industry-name">PUBLIC SECTOR</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Caseworker assistants over national registries</li>
+                            <li>Read-only access by default, approval for every change</li>
+                            <li>Full audit trail for oversight bodies</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Transparent, attributable AI use that holds up to scrutiny.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏢</div>
+                        <div class="industry-name">ENTERPRISE IT</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>One catalogue of approved tools for every copilot</li>
+                            <li>IDE agents with governed access to internal systems</li>
+                            <li>Central kill switch and usage reporting</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Integrations are built once and reused safely everywhere.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-demo-cta">
+        <div class="demo-cta-content reveal">
+            <a href="interactive-mcp-demo/">
+                <div class="demo-cta-box">
+                    <div class="demo-cta-icon" aria-hidden="true">▶</div>
+                    <h3><span class="gradient-text">Run it in your browser</span></h3>
+                    <p>Send requests through a simulated MCP gateway: watch delegated sign-in and policy checks run, approve or reject a high-risk action yourself, and see what happens when a request breaks policy or a document carries a prompt injection.</p>
+                    <div class="demo-cta-features">
+                        <div class="demo-feature">Live trace</div>
+                        <div class="demo-feature">Policy decisions</div>
+                        <div class="demo-feature">Human approval</div>
+                        <div class="demo-feature">Prompt-injection defence</div>
+                    </div>
+                    <div class="btn btn-primary">Launch the interactive demo →</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="arch-footer">
+        <div class="arch-footer-content reveal">
+            <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
+            <p class="section-subtitle">Happy to walk through the trade-offs, or how this would fit your data, stack and compliance needs.</p>
+
+            <div class="footer-buttons">
+                <a href="index.html#contact" class="btn btn-primary">Get in touch</a>
+                <a href="index.html#work" class="btn btn-secondary">All architectures</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Georgios Sakellariou</p>
+            <nav aria-label="Architectures">
+                <a href="architecture-mcp.html" aria-current="page">MCP Platform</a>
+                <a href="architecture-rag.html">Agentic RAG</a>
+                <a href="architecture-talk-to-data.html">Talk-to-Data</a>
+                <a href="architecture-ai-gateway.html">AI Gateway</a>
+                <a href="architecture-idp.html">Document AI</a>
+                <a href="index.html">Home</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+</body>
+</html>

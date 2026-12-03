@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Gateway &amp; LLMOps Platform | Georgios Sakellariou</title>
+    <meta name="description" content="Reference architecture for an AI gateway and LLMOps platform: one API for every model, routing by data class and cost, fallbacks, guardrails, budgets, prompt caching and observability.">
+    <meta name="theme-color" content="#FFFAF3">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://gsakellariou.dev/architecture-ai-gateway.html">
+    <meta property="og:title" content="AI Gateway &amp; LLMOps Platform | Georgios Sakellariou">
+    <meta property="og:description" content="Reference architecture for an AI gateway and LLMOps platform: one API for every model, routing by data class and cost, fallbacks, guardrails, budgets, prompt caching and observability.">
+    <meta property="og:image" content="https://gsakellariou.dev/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://gsakellariou.dev/architecture-ai-gateway.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/arch.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="arch-page c-pink">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+        <div class="nav-bar">
+            <a href="index.html" class="brand" aria-label="Georgios Sakellariou, home">
+                <span class="brand-mark" aria-hidden="true">GS</span>
+                <span class="brand-name">Georgios Sakellariou</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary">
+                <a href="index.html#expertise">Expertise</a>
+                <a href="index.html#experience">Experience</a>
+                <a href="index.html#work" class="active">Architectures</a>
+                <a href="index.html#lab">Lab</a>
+                <a href="index.html#principles">Principles</a>
+            </nav>
+            <a href="index.html#contact" class="btn btn-ink btn-sm nav-cta">Let's talk</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+            <a href="index.html#expertise">Expertise</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#work">Architectures</a>
+            <a href="index.html#lab">Lab</a>
+            <a href="index.html#principles">Principles</a>
+            <a href="index.html#contact" class="btn btn-ink">Let's talk</a>
+        </nav>
+    </header>
+
+    <main id="main">
+
+    <section class="arch-hero">
+        <div class="arch-hero-content reveal">
+            <a href="index.html#work" class="back-button">← All architectures</a>
+            <p class="eyebrow"><span class="eyebrow-num">04</span>Reference architecture</p>
+            <h1>AI Gateway &amp; <span class="gradient-text">LLMOps Platform</span></h1>
+            <p class="subtitle">One governed front door for every model, agent and team</p>
+            <p class="description">The platform layer between applications and models. One API covers every provider and self-hosted model, with routing by data class, task and cost, provider fallbacks, guardrails, budgets and full observability. It is what makes models swappable and AI spend predictable as usage grows across teams and customers.</p>
+            <ul class="chips hero-tags"><li>LiteLLM</li><li>Azure API Management</li><li>vLLM</li><li>Presidio</li><li>Langfuse</li><li>OpenTelemetry</li></ul>
+        </div>
+    </section>
+
+    <section class="challenge-section">
+        <div class="challenge-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">The <span class="gradient-text">Challenge</span></h2>
+                <p class="section-subtitle">What happens when every team calls model providers directly</p>
+            </div>
+
+            <div class="challenge-grid">
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🧩</div>
+                    <p>Each team integrates providers directly, with its own keys, retries and prompts, so there is no central control of cost, data flow or quality.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">💸</div>
+                    <p>AI spend grows unpredictably, and nobody can say which product, team or customer it belongs to.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🔁</div>
+                    <p>Provider outages, rate limits and model deprecations break production features that are hard-wired to a single model.</p>
+                </div>
+
+                <div class="challenge-card reveal">
+                    <div class="challenge-icon" aria-hidden="true">🛡️</div>
+                    <p>Personal data, prompt injection and EU AI Act record-keeping need to be handled once and centrally, not re-implemented in every app.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="diagram-section">
+        <div class="diagram-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">System <span class="gradient-text">Architecture</span></h2>
+                <p class="section-subtitle">From any consumer to the right model, with controls applied once</p>
+            </div>
+
+            <div class="diagram-container reveal">
+                <div class="diagram-flow">
+                    <div class="flow-stage stage-sky">
+                        <div class="stage-title">🧑‍💻 Consumers</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Products &amp; SaaS features</div>
+                                <div class="component-subtitle">copilots · summaries · assistants</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Agents</div>
+                                <div class="component-subtitle">MCP clients · workflows</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Batch pipelines</div>
+                                <div class="component-subtitle">extraction · classification</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-pink">
+                        <div class="stage-title">🚪 AI gateway</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Unified API</div>
+                                <div class="component-subtitle">OpenAI-compatible · LiteLLM / APIM</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Virtual keys &amp; budgets</div>
+                                <div class="component-subtitle">per team · per customer · per feature</div>
+                            </div>
+                            <div class="flow-component highlight">
+                                <div class="component-title">Router</div>
+                                <div class="component-subtitle">data class → task → latency → cost</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Resilience</div>
+                                <div class="component-subtitle">retries · fallbacks · circuit breakers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-mint">
+                        <div class="stage-title">🛡️ Guardrails</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Input guards</div>
+                                <div class="component-subtitle">PII redaction · prompt-injection detection</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Output guards</div>
+                                <div class="component-subtitle">schema validation · content safety</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Data policy</div>
+                                <div class="component-subtitle">allowed models per data class</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-violet">
+                        <div class="stage-title">🧠 Model pool</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Frontier models</div>
+                                <div class="component-subtitle">Anthropic · Azure OpenAI · Gemini · via Bedrock / Vertex</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Small, fast models</div>
+                                <div class="component-subtitle">classification · routing · extraction</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Self-hosted</div>
+                                <div class="component-subtitle">vLLM on Kubernetes · open-weight · on-prem</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Fine-tuned</div>
+                                <div class="component-subtitle">LoRA adapters for domain tasks</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-orange">
+                        <div class="stage-title">⚡ Efficiency</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Prompt caching</div>
+                                <div class="component-subtitle">provider-side prefix cache</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Batch API</div>
+                                <div class="component-subtitle">asynchronous · discounted</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Exact-match cache</div>
+                                <div class="component-subtitle">deterministic calls only</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow" aria-hidden="true">↓</div>
+                    <div class="flow-stage stage-gold">
+                        <div class="stage-title">📊 LLMOps</div>
+                        <div class="flow-components">
+                            <div class="flow-component">
+                                <div class="component-title">Tracing</div>
+                                <div class="component-subtitle">OpenTelemetry GenAI · Langfuse</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Prompt registry &amp; evals</div>
+                                <div class="component-subtitle">versioned prompts · regression gates</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">Cost &amp; usage</div>
+                                <div class="component-subtitle">showback per team and customer</div>
+                            </div>
+                            <div class="flow-component">
+                                <div class="component-title">AI Act records</div>
+                                <div class="component-subtitle">logging · transparency notices</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="components-section">
+        <div class="components-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">System <span class="gradient-text">Components</span></h2>
+                <p class="section-subtitle">The building blocks, and the technology behind each</p>
+            </div>
+
+            <div class="components-grid">
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🚪</div>
+                    <h3>Gateway</h3>
+                    <div class="azure-service">LiteLLM · Azure API Management</div>
+                    <p>One OpenAI-compatible endpoint for every model. Apps never hold provider keys; they get virtual keys with model allow-lists, budgets and rate limits.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🧭</div>
+                    <h3>Router</h3>
+                    <div class="azure-service">Rules first, learned routing second</div>
+                    <p>Each request is routed by data classification, task type, latency target and cost. Restricted data stays on self-hosted or in-region models.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🔁</div>
+                    <h3>Resilience</h3>
+                    <div class="azure-service">Fallbacks · circuit breakers</div>
+                    <p>Automatic failover across providers and regions, with retries and timeouts, so a provider incident degrades quality slightly instead of taking the product down.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🛡️</div>
+                    <h3>Guardrails</h3>
+                    <div class="azure-service">Presidio · Prompt Shields · NeMo Guardrails</div>
+                    <p>PII redaction before inference, prompt-injection and jailbreak detection, output schema and safety checks, applied once for every consumer.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">🖥️</div>
+                    <h3>Self-hosted inference</h3>
+                    <div class="azure-service">vLLM · Kubernetes · GPU autoscaling</div>
+                    <p>Open-weight and fine-tuned models served on-premises or in a private cloud for data that must not leave, behind the same API as everything else.</p>
+                </div>
+
+                <div class="component-card reveal">
+                    <div class="component-icon" aria-hidden="true">📊</div>
+                    <h3>LLMOps</h3>
+                    <div class="azure-service">Langfuse · OpenTelemetry · prompt registry</div>
+                    <p>Traces, cost per team and customer, versioned prompts and eval suites that gate every model or prompt change.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dataflow-section">
+        <div class="dataflow-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Request to <span class="gradient-text">Governed Response</span></h2>
+                <p class="section-subtitle">A procurement assistant asks for a contract review that contains personal data</p>
+            </div>
+
+            <div class="flow-timeline">
+                <div class="flow-step reveal">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <div class="step-title">Request with a virtual key</div>
+                        <div class="step-description">The app calls the gateway with its own virtual key. The gateway identifies the team and feature and checks the remaining budget.</div>
+                        <div class="step-example">“Summarise this supplier contract and flag unusual payment terms.”</div>
+                        <div class="step-badge">team: Procurement · budget 62% used</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <div class="step-title">Input guardrails</div>
+                        <div class="step-description">Personal data is detected and replaced with reversible placeholders, and the prompt is scanned for injection attempts.</div>
+                        <div class="step-result">3 entities masked (name, IBAN, phone) · injection: none</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <div class="step-title">Classify &amp; route</div>
+                        <div class="step-description">The request is classified as confidential long-document analysis. Policy allows in-region frontier models for this data class, so the router picks one.</div>
+                        <pre class="step-code"><code>data_class: confidential   task: long_doc_analysis
+allowed:    eu-frontier, self-hosted
+route:      eu-frontier (latency target 8 s)</code></pre>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <div class="step-title">Prompt cache</div>
+                        <div class="step-description">The stable system prompt and the contract-review instructions are served from the provider's prefix cache.</div>
+                        <div class="step-badge">71% of input tokens cached</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <div class="step-title">Fallback on failure</div>
+                        <div class="step-description">The primary deployment returns a rate-limit error. The circuit breaker sends the call to the secondary EU region without the app noticing.</div>
+                        <div class="step-warning">429 from primary → fallback to secondary region in 180 ms</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <div class="step-title">Output guardrails</div>
+                        <div class="step-description">The response is validated against the expected JSON schema and checked for safety. Placeholders are restored only in fields the app is allowed to see.</div>
+                        <div class="step-result">schema valid · safety ok · 2 placeholders restored</div>
+                    </div>
+                </div>
+
+                <div class="flow-step reveal">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <div class="step-title">Trace, cost &amp; records</div>
+                        <div class="step-description">Model, tokens, latency and cost are traced and attributed to the team, and an AI Act record is written for the request.</div>
+                        <div class="step-result">€0.018 · 2.4 s · trace #a91c</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="decisions-section">
+        <div class="decisions-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Design <span class="gradient-text">Decisions</span></h2>
+                <p class="section-subtitle">Choices that keep AI spend, risk and quality under control</p>
+            </div>
+
+            <div class="decision-grid">
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">01</span>A gateway, not SDKs everywhere</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Each application calling providers directly.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Keys, budgets, guardrails and logs live in one place, and swapping a model becomes a config change plus an eval run.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">02</span>Route by data class first</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Routing on cost alone.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Where data may go is a compliance decision. Cost and latency are optimised only within what is allowed.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">03</span>Evals gate every change</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Switching models based on public benchmark scores.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>Benchmarks don't predict performance on your prompts and documents; your own golden sets do.</span></p>
+                </article>
+
+                <article class="decision-card reveal">
+                    <h3><span class="decision-num">04</span>Self-hosted is a first-class route</h3>
+                    <p class="decision-row"><span class="decision-label instead">Instead of</span><span>Treating on-prem models as a special project.</span></p>
+                    <p class="decision-row"><span class="decision-label because">Because</span><span>The same API, guardrails and tracing apply whether a model runs at a provider or in the customer's data centre.</span></p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="industry-section">
+        <div class="industry-content">
+            <div class="section-header reveal">
+                <h2 class="section-title">Where it <span class="gradient-text">Applies</span></h2>
+                <p class="section-subtitle">Typical deployments</p>
+            </div>
+
+            <div class="industry-grid">
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏦</div>
+                        <div class="industry-name">REGULATED ENTERPRISES</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Data-class routing for confidential and restricted data</li>
+                            <li>Central PII redaction and AI Act records</li>
+                            <li>One approved model catalogue for all teams</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">AI adoption with the controls risk and compliance expect.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">☁️</div>
+                        <div class="industry-name">SAAS &amp; PLATFORM VENDORS</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Cost per customer and per feature</li>
+                            <li>Bring-your-own-model for enterprise tenants</li>
+                            <li>Provider failover behind one API</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Predictable margins on AI features.</div>
+                </div>
+
+                <div class="industry-card reveal">
+                    <div class="industry-header">
+                        <div class="industry-icon" aria-hidden="true">🏛️</div>
+                        <div class="industry-name">PUBLIC SECTOR</div>
+                    </div>
+                    <div class="industry-usecases">
+                        <ul>
+                            <li>Sovereign and on-prem model hosting</li>
+                            <li>Budget caps per agency and programme</li>
+                            <li>Transparent logs for oversight bodies</li>
+                        </ul>
+                    </div>
+                    <div class="industry-benefit">Shared AI infrastructure without losing control of data.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="interactive-demo-cta">
+        <div class="demo-cta-content reveal">
+            <a href="interactive-ai-gateway-demo/">
+                <div class="demo-cta-box">
+                    <div class="demo-cta-icon" aria-hidden="true">▶</div>
+                    <h3><span class="gradient-text">Run it in your browser</span></h3>
+                    <p>Send requests through a simulated AI gateway: see routing by data class, PII redaction, prompt caching, provider failover and a blocked prompt injection, with cost and latency for every call.</p>
+                    <div class="demo-cta-features">
+                        <div class="demo-feature">Routing by data class</div>
+                        <div class="demo-feature">PII redaction</div>
+                        <div class="demo-feature">Failover</div>
+                        <div class="demo-feature">Cost tracking</div>
+                    </div>
+                    <div class="btn btn-primary">Launch the interactive demo →</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="arch-footer">
+        <div class="arch-footer-content reveal">
+            <h2>Interested in this <span class="gradient-text">Architecture?</span></h2>
+            <p class="section-subtitle">Happy to walk through the trade-offs, or how this would fit your data, stack and compliance needs.</p>
+
+            <div class="footer-buttons">
+                <a href="index.html#contact" class="btn btn-primary">Get in touch</a>
+                <a href="index.html#work" class="btn btn-secondary">All architectures</a>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span data-year>2026</span> Georgios Sakellariou</p>
+            <nav aria-label="Architectures">
+                <a href="architecture-mcp.html">MCP Platform</a>
+                <a href="architecture-rag.html">Agentic RAG</a>
+                <a href="architecture-talk-to-data.html">Talk-to-Data</a>
+                <a href="architecture-ai-gateway.html" aria-current="page">AI Gateway</a>
+                <a href="architecture-idp.html">Document AI</a>
+                <a href="index.html">Home</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/js/site.js" defer></script>
+</body>
+</html>
